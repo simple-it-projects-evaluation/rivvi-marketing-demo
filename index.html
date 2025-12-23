@@ -1,0 +1,4024 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rivvi Marketing Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #1a1a1a;
+            --graphite: #2a2a2a;
+            --slate: #3a3a3a;
+            --stone: #6a6a6a;
+            --silver: #9a9a9a;
+            --fog: #cacaca;
+            --cloud: #e8e8e8;
+            --white: #fafafa;
+            --red: #e53935;
+            --green: #2e7d32;
+            --amber: #f9a825;
+            --blue: #1565c0;
+            --purple: #7b1fa2;
+            --teal: #00897b;
+        }
+
+        html { font-size: 14px; }
+
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.5;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection { background: var(--black); color: var(--white); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--fog); }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: var(--black);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .logo {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--charcoal);
+        }
+
+        .logo-text {
+            font-family: 'Instrument Serif', serif;
+            font-size: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-sub {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--stone);
+            margin-top: 2px;
+        }
+
+        .nav-section {
+            padding: 16px 16px 6px;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--stone);
+        }
+
+        .nav-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 8px;
+        }
+
+        .nav-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--silver);
+            transition: all 0.15s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 2px solid transparent;
+            margin-left: 8px;
+        }
+
+        .nav-item:hover { color: var(--white); }
+        .nav-item.active {
+            color: var(--white);
+            border-left-color: var(--white);
+            background: var(--charcoal);
+        }
+
+        .nav-count {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            padding: 2px 6px;
+            background: var(--red);
+            color: white;
+        }
+
+        .nav-new {
+            font-size: 9px;
+            padding: 2px 5px;
+            background: var(--green);
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .user-info {
+            padding: 16px;
+            border-top: 1px solid var(--charcoal);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--graphite);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .user-name { font-size: 13px; }
+        .user-role { font-size: 11px; color: var(--stone); }
+
+        /* MAIN */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--cloud);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 28px;
+            letter-spacing: -0.02em;
+        }
+
+        .header-actions { display: flex; gap: 8px; }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px;
+        }
+
+        .screen { display: none; animation: fadeIn 0.2s; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* STATS */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--cloud);
+            border: 1px solid var(--cloud);
+            margin-bottom: 32px;
+        }
+
+        .stat-item {
+            background: var(--white);
+            padding: 20px;
+        }
+
+        .stat-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 28px;
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--stone);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .stat-change {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .stat-change.up { color: var(--green); }
+        .stat-change.down { color: var(--red); }
+        .stat-change.warn { color: var(--amber); }
+
+        /* BUTTONS */
+        .btn {
+            padding: 10px 16px;
+            font-size: 13px;
+            font-family: inherit;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 2px;
+        }
+
+        .btn-primary { background: var(--black); color: var(--white); }
+        .btn-primary:hover { background: var(--charcoal); }
+        .btn-secondary { background: var(--cloud); color: var(--black); }
+        .btn-secondary:hover { background: var(--fog); }
+        .btn-danger { background: var(--white); color: var(--red); border: 1px solid var(--red); }
+        .btn-danger:hover { background: var(--red); color: var(--white); }
+        .btn-success { background: var(--green); color: var(--white); }
+        .btn-sm { padding: 6px 10px; font-size: 12px; }
+        .btn-icon { padding: 8px; min-width: 32px; justify-content: center; }
+
+        /* CARDS */
+        .card {
+            border: 1px solid var(--cloud);
+            margin-bottom: 24px;
+            border-radius: 3px;
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--cloud);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--stone);
+        }
+
+        .card-body { padding: 20px; }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--cloud);
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            font-size: 13px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            color: var(--stone);
+            transition: all 0.15s;
+        }
+
+        .tab:hover { color: var(--black); }
+        .tab.active {
+            color: var(--black);
+            border-bottom-color: var(--black);
+        }
+
+        /* TABLE */
+        .table { width: 100%; border-collapse: collapse; }
+        .table th {
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--stone);
+            border-bottom: 1px solid var(--cloud);
+        }
+
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--cloud);
+            font-size: 13px;
+        }
+
+        .table tbody tr:hover { background: var(--cloud); }
+        .table-mono { font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+
+        /* BADGE */
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-success { background: #e8f5e9; color: var(--green); }
+        .badge-warning { background: #fff8e1; color: #f57f17; }
+        .badge-danger { background: #ffebee; color: var(--red); }
+        .badge-info { background: #e3f2fd; color: var(--blue); }
+        .badge-purple { background: #f3e5f5; color: var(--purple); }
+        .badge-neutral { background: var(--cloud); color: var(--slate); }
+
+        /* FORMS */
+        .form-group { margin-bottom: 20px; }
+        .form-label {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--stone);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--cloud);
+            font-size: 13px;
+            font-family: inherit;
+            border-radius: 2px;
+            background: var(--white);
+        }
+
+        .form-control:focus { outline: none; border-color: var(--black); }
+        textarea.form-control { resize: vertical; min-height: 100px; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-row-3 { grid-template-columns: repeat(3, 1fr); }
+        .form-row-4 { grid-template-columns: repeat(4, 1fr); }
+
+        /* FILTERS */
+        .filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-input, .filter-select {
+            padding: 8px 12px;
+            border: 1px solid var(--cloud);
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--white);
+            border-radius: 2px;
+        }
+
+        .search-input { min-width: 240px; }
+
+        /* CHECKBOX/RADIO */
+        .checkbox-group, .radio-group { display: flex; gap: 16px; flex-wrap: wrap; }
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .checkbox-item input[type="checkbox"],
+        .radio-item input[type="radio"] {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 1px solid var(--slate);
+            cursor: pointer;
+        }
+
+        .radio-item input[type="radio"] { border-radius: 50%; }
+
+        .checkbox-item input:checked,
+        .radio-item input:checked {
+            background: var(--black);
+            border-color: var(--black);
+        }
+
+        /* SCENARIO BUILDER */
+        .scenario-canvas {
+            background: var(--cloud);
+            padding: 24px;
+            display: flex;
+            gap: 32px;
+        }
+
+        .scenario-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .scenario-node {
+            background: var(--white);
+            border: 1px solid var(--fog);
+            padding: 16px;
+            border-radius: 2px;
+        }
+
+        .scenario-node-title {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .scenario-node-type {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--stone);
+            margin-bottom: 8px;
+        }
+
+        .node-trigger { border-left: 3px solid var(--green); }
+        .node-condition { border-left: 3px solid var(--amber); }
+        .node-action { border-left: 3px solid var(--blue); }
+        .node-wait { border-left: 3px solid var(--purple); }
+
+        .scenario-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 0;
+            color: var(--stone);
+            font-size: 16px;
+        }
+
+        /* SEGMENT BUILDER */
+        .segment-builder { background: var(--cloud); padding: 20px; margin: 16px 0; }
+        .condition-group {
+            background: var(--white);
+            padding: 16px;
+            margin-bottom: 8px;
+            border: 1px solid var(--fog);
+        }
+
+        .condition-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .condition-operator {
+            padding: 12px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--stone);
+            text-align: center;
+        }
+
+        .segment-result {
+            background: var(--black);
+            color: var(--white);
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .segment-count {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 24px;
+        }
+
+        /* CHANNEL SELECTOR */
+        .channel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .channel-card {
+            border: 1px solid var(--cloud);
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .channel-card:hover { border-color: var(--slate); }
+        .channel-card.selected {
+            border-color: var(--black);
+            background: var(--cloud);
+        }
+
+        .channel-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .channel-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .channel-desc {
+            font-size: 12px;
+            color: var(--stone);
+        }
+
+        /* POPUP BUILDER */
+        .popup-preview {
+            background: var(--cloud);
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+
+        .popup-mock {
+            background: var(--white);
+            border: 1px solid var(--fog);
+            padding: 32px;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .popup-mock-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .popup-mock-text {
+            font-size: 14px;
+            color: var(--slate);
+            margin-bottom: 20px;
+        }
+
+        /* LOYALTY */
+        .loyalty-tier {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid var(--cloud);
+            margin-bottom: 8px;
+        }
+
+        .loyalty-tier-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .tier-bronze { background: #efebe9; }
+        .tier-silver { background: #eceff1; }
+        .tier-gold { background: #fff8e1; }
+        .tier-platinum { background: #ede7f6; }
+
+        /* ALERT */
+        .alert {
+            padding: 12px 16px;
+            margin: 16px 0;
+            font-size: 13px;
+        }
+
+        .alert-warning { background: #fff8e1; border-left: 3px solid var(--amber); }
+        .alert-info { background: #e3f2fd; border-left: 3px solid var(--blue); }
+        .alert-success { background: #e8f5e9; border-left: 3px solid var(--green); }
+
+        .alert strong {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 4px;
+        }
+
+        /* TIMELINE */
+        .timeline { position: relative; padding-left: 24px; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--cloud);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            background: var(--black);
+        }
+
+        .timeline-time {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--stone);
+            margin-bottom: 4px;
+        }
+
+        /* QUIZ BUILDER */
+        .quiz-step {
+            border: 1px solid var(--cloud);
+            padding: 20px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .quiz-step-number {
+            position: absolute;
+            left: -12px;
+            top: 16px;
+            width: 24px;
+            height: 24px;
+            background: var(--black);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .quiz-option {
+            padding: 12px;
+            border: 1px solid var(--cloud);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* INTEGRATION CARD */
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .integration-card {
+            border: 1px solid var(--cloud);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .integration-logo {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            background: var(--cloud);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .integration-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .integration-status {
+            font-size: 11px;
+            color: var(--stone);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .channel-grid { grid-template-columns: repeat(2, 1fr); }
+            .integration-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .app-container { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .content { padding: 20px; }
+            .form-row, .form-row-3, .form-row-4 { grid-template-columns: 1fr; }
+        }
+
+        /* MODULE INDICATOR */
+        .module-badge {
+            font-size: 9px;
+            padding: 2px 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-left: 8px;
+        }
+
+        .module-cdp { background: #e8f5e9; color: var(--green); }
+        .module-email { background: #e3f2fd; color: var(--blue); }
+        .module-push { background: #fff8e1; color: #f57f17; }
+        .module-sms { background: #fce4ec; color: #c2185b; }
+        .module-loyalty { background: #f3e5f5; color: var(--purple); }
+        .module-ml { background: #e0f2f1; color: var(--teal); }
+
+        /* TAB CONTENT */
+        .tab-content { display: none; animation: fadeIn 0.2s; }
+        .tab-content.active { display: block; }
+
+        /* MODAL SYSTEM */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: var(--white);
+            width: 90%;
+            max-width: 640px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            transition: transform 0.2s;
+            border-radius: 4px;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-lg { max-width: 900px; }
+        .modal-xl { max-width: 1100px; }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--cloud);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 22px;
+            letter-spacing: -0.02em;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--stone);
+            transition: color 0.15s;
+        }
+
+        .modal-close:hover { color: var(--black); }
+
+        .modal-body { padding: 24px; }
+
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--cloud);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* TOAST NOTIFICATIONS */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            padding: 14px 20px;
+            background: var(--black);
+            color: var(--white);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s;
+        }
+
+        .toast-success { border-left: 3px solid var(--green); }
+        .toast-error { border-left: 3px solid var(--red); }
+        .toast-info { border-left: 3px solid var(--blue); }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* SEGMENT BUILDER */
+        .condition-group {
+            border: 1px solid var(--cloud);
+            padding: 16px;
+            margin-bottom: 12px;
+            background: var(--white);
+        }
+
+        .condition-row {
+            display: grid;
+            grid-template-columns: 180px 140px 1fr 40px;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .condition-operator {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--cloud);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: 8px 0;
+        }
+
+        /* SCENARIO BUILDER */
+        .scenario-node {
+            border: 1px solid var(--cloud);
+            padding: 16px;
+            background: var(--white);
+            margin-bottom: 12px;
+            cursor: move;
+        }
+
+        .scenario-node:hover { border-color: var(--black); }
+
+        .scenario-node-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .scenario-node-type {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--stone);
+        }
+
+        .scenario-connector {
+            width: 2px;
+            height: 24px;
+            background: var(--fog);
+            margin: 0 auto;
+        }
+
+        /* PROFILE VIEW */
+        .profile-header {
+            display: flex;
+            gap: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--cloud);
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 64px;
+            height: 64px;
+            background: var(--cloud);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--stone);
+        }
+
+        .profile-info h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .profile-meta {
+            font-size: 12px;
+            color: var(--stone);
+        }
+
+        .profile-section {
+            margin-bottom: 24px;
+        }
+
+        .profile-section-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--stone);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--cloud);
+        }
+
+        .profile-row {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .profile-label { color: var(--stone); }
+
+        /* EMAIL EDITOR */
+        .email-preview {
+            border: 1px solid var(--cloud);
+            background: #f5f5f5;
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        .email-preview-content {
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        /* POPUP PREVIEW */
+        .popup-preview-container {
+            position: relative;
+            background: #f5f5f5;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--cloud);
+        }
+
+        .popup-preview-box {
+            background: white;
+            padding: 32px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+        }
+
+        /* REPORT STATS */
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--cloud);
+            border: 1px solid var(--cloud);
+            margin-bottom: 24px;
+        }
+
+        .report-stat {
+            background: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .report-stat-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .report-stat-label {
+            font-size: 11px;
+            color: var(--stone);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+
+        /* ACTION BAR */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .action-bar-left { display: flex; gap: 8px; }
+        .action-bar-right { display: flex; gap: 8px; }
+
+        /* CLICKABLE ROW */
+        .table tbody tr.clickable { cursor: pointer; }
+        .table tbody tr.clickable:hover { background: var(--cloud); }
+    </style>
+</head>
+<body>
+    <script>
+        // Module configuration
+        const moduleConfig = {
+            cdp: { enabled: true, nav: ['nav-cdp', 'nav-segments', 'nav-scenarios'], screens: ['cdp', 'segments', 'scenarios'] },
+            email: { enabled: true, nav: ['nav-email'], screens: ['email'] },
+            push: { enabled: true, nav: ['nav-push'], screens: ['push'] },
+            sms: { enabled: true, nav: ['nav-sms'], screens: ['sms'] },
+            personalization: { enabled: true, nav: ['nav-personalization'], screens: ['personalization'] },
+            recommendations: { enabled: true, nav: ['nav-recommendations'], screens: ['recommendations'] },
+            loyalty: { enabled: true, nav: ['nav-loyalty'], screens: ['loyalty'] },
+            bots: { enabled: true, nav: ['nav-bots'], screens: ['bots'] },
+            quizzes: { enabled: true, nav: ['nav-quizzes'], screens: ['quizzes'] },
+            integrations: { enabled: true, nav: ['nav-integrations'], screens: ['integrations'] }
+        };
+
+        function toggleModule(moduleId) {
+            const checkbox = document.getElementById('check-' + moduleId);
+            const config = moduleConfig[moduleId];
+            if (!config) return;
+
+            config.enabled = checkbox.checked;
+
+            // Toggle nav items
+            config.nav.forEach(navId => {
+                const el = document.getElementById(navId);
+                if (el) el.style.display = checkbox.checked ? 'flex' : 'none';
+            });
+
+            // Toggle screens
+            config.screens.forEach(screenId => {
+                const el = document.getElementById(screenId);
+                if (el && !checkbox.checked && el.classList.contains('active')) {
+                    showScreen('dashboard', document.querySelector('.nav-item'));
+                }
+            });
+
+            // Update dashboard stats visibility
+            updateDashboard();
+
+            // Update price
+            updatePrice();
+        }
+
+        function updateDashboard() {
+            // Update module badges on dashboard
+            const badges = {
+                'cdp': document.getElementById('badge-cdp'),
+                'email': document.getElementById('badge-email'),
+                'push': document.getElementById('badge-push'),
+                'sms': document.getElementById('badge-sms'),
+                'recommendations': document.getElementById('badge-ml'),
+                'loyalty': document.getElementById('badge-loyalty')
+            };
+
+            Object.keys(badges).forEach(key => {
+                if (badges[key]) {
+                    const config = moduleConfig[key];
+                    if (config) {
+                        badges[key].style.display = config.enabled ? 'inline-block' : 'none';
+                    }
+                }
+            });
+
+            // Update nav sections visibility
+            updateNavSections();
+        }
+
+        function updateNavSections() {
+            // CDP section
+            const cdpSection = document.getElementById('section-cdp');
+            if (cdpSection) {
+                cdpSection.style.display = moduleConfig.cdp.enabled ? 'block' : 'none';
+            }
+
+            // Campaigns section - show if any channel is enabled
+            const campaignsSection = document.getElementById('section-campaigns');
+            const hasChannels = moduleConfig.email.enabled || moduleConfig.push.enabled || moduleConfig.sms.enabled;
+            if (campaignsSection) {
+                campaignsSection.style.display = hasChannels ? 'block' : 'none';
+            }
+            const navCampaigns = document.getElementById('nav-campaigns');
+            if (navCampaigns) {
+                navCampaigns.style.display = hasChannels ? 'flex' : 'none';
+            }
+
+            // Site section
+            const siteSection = document.getElementById('section-site');
+            const hasSite = moduleConfig.personalization.enabled || moduleConfig.recommendations.enabled || moduleConfig.quizzes.enabled;
+            if (siteSection) {
+                siteSection.style.display = hasSite ? 'block' : 'none';
+            }
+
+            // Other section
+            const otherSection = document.getElementById('section-other');
+            const hasOther = moduleConfig.loyalty.enabled || moduleConfig.bots.enabled || moduleConfig.integrations.enabled;
+            if (otherSection) {
+                otherSection.style.display = hasOther ? 'block' : 'none';
+            }
+        }
+
+        function updatePrice() {
+            const prices = {
+                cdp: 123000,
+                email: 36900,
+                push: 12300,
+                sms: 12300,
+                personalization: 55350,
+                recommendations: 36900,
+                loyalty: 209100,
+                bots: 43200,
+                quizzes: 92250,
+                integrations: 24600
+            };
+
+            let total = 0;
+            Object.keys(prices).forEach(key => {
+                if (moduleConfig[key] && moduleConfig[key].enabled) {
+                    total += prices[key];
+                }
+            });
+
+            const priceEl = document.getElementById('total-price');
+            if (priceEl) {
+                priceEl.textContent = total.toLocaleString('ru-RU') + ' ₽';
+            }
+
+            // Update individual prices
+            Object.keys(prices).forEach(key => {
+                const priceItemEl = document.getElementById('price-' + key);
+                if (priceItemEl) {
+                    priceItemEl.style.display = moduleConfig[key] && moduleConfig[key].enabled ? 'flex' : 'none';
+                }
+            });
+        }
+
+        function showScreen(screenName, element) {
+            const titles = {
+                'dashboard': 'Обзор платформы',
+                'configurator': 'Конфигуратор модулей',
+                'cdp': 'CDP — Единый профиль',
+                'segments': 'Сегментация',
+                'scenarios': 'Сценарии автоматизации',
+                'campaigns': 'Кампании и рассылки',
+                'email': 'Email-маркетинг',
+                'push': 'Push-уведомления',
+                'sms': 'SMS и мессенджеры',
+                'personalization': 'Персонализация сайта',
+                'recommendations': 'ML-рекомендации',
+                'loyalty': 'Программа лояльности',
+                'bots': 'Боты и чаты',
+                'quizzes': 'Квизы и опросы',
+                'integrations': 'Интеграции',
+                'analytics': 'Аналитика',
+                'users': 'Пользователи',
+                'settings': 'Настройки'
+            };
+
+            document.getElementById('page-title').textContent = titles[screenName] || 'Rivvi';
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenName).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            if (element) element.classList.add('active');
+        }
+
+        function login() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'grid';
+            updatePrice();
+        }
+
+        function selectAllModules() {
+            Object.keys(moduleConfig).forEach(key => {
+                const checkbox = document.getElementById('check-' + key);
+                if (checkbox) {
+                    checkbox.checked = true;
+                    toggleModule(key);
+                }
+            });
+        }
+
+        function deselectAllModules() {
+            Object.keys(moduleConfig).forEach(key => {
+                const checkbox = document.getElementById('check-' + key);
+                if (checkbox) {
+                    checkbox.checked = false;
+                    toggleModule(key);
+                }
+            });
+        }
+
+        function presetBasic() {
+            const basicModules = ['cdp', 'email'];
+            Object.keys(moduleConfig).forEach(key => {
+                const checkbox = document.getElementById('check-' + key);
+                if (checkbox) {
+                    checkbox.checked = basicModules.includes(key);
+                    toggleModule(key);
+                }
+            });
+        }
+
+        function presetMarketing() {
+            const marketingModules = ['cdp', 'email', 'push', 'sms', 'personalization', 'recommendations', 'integrations'];
+            Object.keys(moduleConfig).forEach(key => {
+                const checkbox = document.getElementById('check-' + key);
+                if (checkbox) {
+                    checkbox.checked = marketingModules.includes(key);
+                    toggleModule(key);
+                }
+            });
+        }
+
+        function presetMinimal() {
+            const minimalModules = ['cdp'];
+            Object.keys(moduleConfig).forEach(key => {
+                const checkbox = document.getElementById('check-' + key);
+                if (checkbox) {
+                    checkbox.checked = minimalModules.includes(key);
+                    toggleModule(key);
+                }
+            });
+        }
+
+        // ========== TAB SYSTEM ==========
+        function initTabs() {
+            document.querySelectorAll('.tabs').forEach(tabContainer => {
+                const tabs = tabContainer.querySelectorAll('.tab');
+                const parent = tabContainer.parentElement;
+                const contents = parent.querySelectorAll('.tab-content');
+
+                tabs.forEach((tab, index) => {
+                    tab.addEventListener('click', () => {
+                        tabs.forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+
+                        contents.forEach(c => c.classList.remove('active'));
+                        if (contents[index]) contents[index].classList.add('active');
+                    });
+                });
+            });
+        }
+
+        // ========== MODAL SYSTEM ==========
+        let currentModal = null;
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                currentModal = modal;
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = modalId ? document.getElementById(modalId) : currentModal;
+            if (modal) {
+                modal.classList.remove('active');
+                currentModal = null;
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Close modal on overlay click
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && currentModal) {
+                closeModal();
+            }
+        });
+
+        // ========== TOAST NOTIFICATIONS ==========
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ========== PROFILE MODAL ==========
+        const sampleProfiles = [
+            { id: 'CDP-12345', name: 'Иван Петров', email: 'ivan@example.com', phone: '+7 999 123-45-67', ltv: '125,000 ₽', orders: 12, lastVisit: 'Сегодня, 10:34', source: 'Сайт', segments: ['VIP клиенты', 'Активные покупатели'] },
+            { id: 'CDP-12344', name: 'Мария Иванова', email: 'maria@example.com', phone: '+7 999 234-56-78', ltv: '45,000 ₽', orders: 5, lastVisit: '7 дней назад', source: 'Приложение', segments: ['Постоянные клиенты'] },
+            { id: 'CDP-12343', name: 'Алексей Сидоров', email: 'alex@example.com', phone: '+7 999 345-67-89', ltv: '8,500 ₽', orders: 2, lastVisit: 'Вчера, 18:30', source: 'CRM импорт', segments: ['Новые клиенты'] }
+        ];
+
+        function openProfile(index) {
+            const profile = sampleProfiles[index] || sampleProfiles[0];
+            document.getElementById('profile-name').textContent = profile.name;
+            document.getElementById('profile-id').textContent = profile.id;
+            document.getElementById('profile-email').textContent = profile.email;
+            document.getElementById('profile-phone').textContent = profile.phone;
+            document.getElementById('profile-ltv').textContent = profile.ltv;
+            document.getElementById('profile-orders').textContent = profile.orders;
+            document.getElementById('profile-last-visit').textContent = profile.lastVisit;
+            document.getElementById('profile-source').textContent = profile.source;
+            document.getElementById('profile-segments').innerHTML = profile.segments.map(s => `<span class="badge badge-info">${s}</span>`).join(' ');
+            document.getElementById('profile-initials').textContent = profile.name.split(' ').map(n => n[0]).join('');
+            openModal('modal-profile');
+        }
+
+        // ========== SEGMENT BUILDER ==========
+        let segmentConditions = [
+            { field: 'ltv', operator: '>=', value: '10000' }
+        ];
+
+        function renderSegmentBuilder() {
+            const container = document.getElementById('segment-conditions');
+            if (!container) return;
+
+            container.innerHTML = segmentConditions.map((cond, i) => `
+                <div class="condition-row">
+                    <select class="filter-select" onchange="updateCondition(${i}, 'field', this.value)">
+                        <option value="ltv" ${cond.field === 'ltv' ? 'selected' : ''}>LTV</option>
+                        <option value="orders" ${cond.field === 'orders' ? 'selected' : ''}>Кол-во заказов</option>
+                        <option value="days_since_reg" ${cond.field === 'days_since_reg' ? 'selected' : ''}>Дней с регистрации</option>
+                        <option value="days_since_visit" ${cond.field === 'days_since_visit' ? 'selected' : ''}>Дней с визита</option>
+                        <option value="has_email" ${cond.field === 'has_email' ? 'selected' : ''}>Есть email</option>
+                        <option value="has_phone" ${cond.field === 'has_phone' ? 'selected' : ''}>Есть телефон</option>
+                        <option value="category" ${cond.field === 'category' ? 'selected' : ''}>Категория интересов</option>
+                    </select>
+                    <select class="filter-select" onchange="updateCondition(${i}, 'operator', this.value)">
+                        <option value="=" ${cond.operator === '=' ? 'selected' : ''}>=</option>
+                        <option value="!=" ${cond.operator === '!=' ? 'selected' : ''}>≠</option>
+                        <option value=">=" ${cond.operator === '>=' ? 'selected' : ''}>≥</option>
+                        <option value="<=" ${cond.operator === '<=' ? 'selected' : ''}>≤</option>
+                        <option value=">" ${cond.operator === '>' ? 'selected' : ''}>&gt;</option>
+                        <option value="<" ${cond.operator === '<' ? 'selected' : ''}>&lt;</option>
+                        <option value="contains" ${cond.operator === 'contains' ? 'selected' : ''}>содержит</option>
+                    </select>
+                    <input type="text" class="filter-input" value="${cond.value}" onchange="updateCondition(${i}, 'value', this.value)">
+                    <button class="btn btn-secondary btn-sm btn-icon" onclick="removeCondition(${i})">×</button>
+                </div>
+                ${i < segmentConditions.length - 1 ? '<div class="condition-operator">AND</div>' : ''}
+            `).join('');
+
+            recalculateAudience();
+        }
+
+        function updateCondition(index, key, value) {
+            segmentConditions[index][key] = value;
+            recalculateAudience();
+        }
+
+        function addCondition() {
+            segmentConditions.push({ field: 'ltv', operator: '>=', value: '' });
+            renderSegmentBuilder();
+        }
+
+        function removeCondition(index) {
+            if (segmentConditions.length > 1) {
+                segmentConditions.splice(index, 1);
+                renderSegmentBuilder();
+            }
+        }
+
+        function recalculateAudience() {
+            // Simulate audience calculation
+            const base = 124573;
+            const reduction = segmentConditions.length * 0.15 + Math.random() * 0.1;
+            const audience = Math.floor(base * (1 - reduction));
+            const el = document.getElementById('segment-audience');
+            if (el) el.textContent = audience.toLocaleString('ru-RU');
+        }
+
+        function saveSegment() {
+            const name = document.getElementById('segment-name-input')?.value || 'Новый сегмент';
+            showToast(`Сегмент "${name}" сохранён`);
+            closeModal('modal-segment');
+        }
+
+        // ========== EMAIL CAMPAIGN ==========
+        function openEmailEditor(templateName) {
+            document.getElementById('email-template-name').textContent = templateName || 'Новый шаблон';
+            openModal('modal-email');
+        }
+
+        function sendTestEmail() {
+            showToast('Тестовое письмо отправлено на admin@rivvi.com', 'info');
+        }
+
+        function saveEmailTemplate() {
+            const subject = document.getElementById('email-subject')?.value || 'Тема письма';
+            showToast(`Шаблон "${subject}" сохранён`);
+            closeModal('modal-email');
+        }
+
+        // ========== CAMPAIGN REPORT ==========
+        const sampleReports = [
+            { name: 'Новогодняя акция', sent: 89234, delivered: 87123, opened: 38456, clicked: 5678, channel: 'Email' },
+            { name: 'Push-напоминание', sent: 45123, delivered: 44890, opened: null, clicked: 8901, channel: 'Push' },
+            { name: 'SMS-уведомление', sent: 12345, delivered: 12301, opened: null, clicked: null, channel: 'SMS' }
+        ];
+
+        function openReport(index) {
+            const report = sampleReports[index] || sampleReports[0];
+            document.getElementById('report-name').textContent = report.name;
+            document.getElementById('report-sent').textContent = report.sent.toLocaleString('ru-RU');
+            document.getElementById('report-delivered').textContent = report.delivered.toLocaleString('ru-RU');
+            document.getElementById('report-delivered-pct').textContent = ((report.delivered / report.sent) * 100).toFixed(1) + '%';
+            document.getElementById('report-opened').textContent = report.opened ? report.opened.toLocaleString('ru-RU') : '—';
+            document.getElementById('report-opened-pct').textContent = report.opened ? ((report.opened / report.delivered) * 100).toFixed(1) + '%' : '—';
+            document.getElementById('report-clicked').textContent = report.clicked ? report.clicked.toLocaleString('ru-RU') : '—';
+            document.getElementById('report-clicked-pct').textContent = report.clicked ? ((report.clicked / report.delivered) * 100).toFixed(1) + '%' : '—';
+            openModal('modal-report');
+        }
+
+        // ========== SCENARIO BUILDER ==========
+        let scenarioSteps = [
+            { type: 'trigger', name: 'Триггер', config: 'Регистрация нового пользователя' },
+            { type: 'wait', name: 'Ожидание', config: '1 час' },
+            { type: 'email', name: 'Email', config: 'Приветственное письмо' }
+        ];
+
+        function renderScenario() {
+            const container = document.getElementById('scenario-steps');
+            if (!container) return;
+
+            container.innerHTML = scenarioSteps.map((step, i) => `
+                <div class="scenario-node" draggable="true">
+                    <div class="scenario-node-header">
+                        <span class="scenario-node-type">${step.type}</span>
+                        <button class="btn btn-secondary btn-sm btn-icon" onclick="removeStep(${i})">×</button>
+                    </div>
+                    <div style="font-weight: 500; margin-bottom: 4px;">${step.name}</div>
+                    <div style="font-size: 12px; color: var(--stone);">${step.config}</div>
+                </div>
+                ${i < scenarioSteps.length - 1 ? '<div class="scenario-connector"></div>' : ''}
+            `).join('');
+        }
+
+        function addScenarioStep(type) {
+            const steps = {
+                'wait': { type: 'wait', name: 'Ожидание', config: '1 день' },
+                'email': { type: 'email', name: 'Email', config: 'Выберите шаблон' },
+                'push': { type: 'push', name: 'Push', config: 'Выберите шаблон' },
+                'sms': { type: 'sms', name: 'SMS', config: 'Выберите шаблон' },
+                'condition': { type: 'condition', name: 'Условие', config: 'Настройте условие' },
+                'split': { type: 'split', name: 'A/B тест', config: '50% / 50%' }
+            };
+            scenarioSteps.push(steps[type] || steps['wait']);
+            renderScenario();
+            showToast('Шаг добавлен');
+        }
+
+        function removeStep(index) {
+            if (scenarioSteps.length > 1) {
+                scenarioSteps.splice(index, 1);
+                renderScenario();
+            }
+        }
+
+        function openScenarioEditor(name) {
+            document.getElementById('scenario-name').textContent = name || 'Новый сценарий';
+            renderScenario();
+            openModal('modal-scenario');
+        }
+
+        function saveScenario() {
+            showToast('Сценарий сохранён');
+            closeModal('modal-scenario');
+        }
+
+        // ========== POPUP BUILDER ==========
+        function openPopupEditor(name) {
+            document.getElementById('popup-name').textContent = name || 'Новый попап';
+            openModal('modal-popup');
+        }
+
+        function savePopup() {
+            showToast('Попап сохранён');
+            closeModal('modal-popup');
+        }
+
+        // ========== QUIZ BUILDER ==========
+        let quizSteps = [
+            { question: 'Какой тип авто вас интересует?', answers: ['Седан', 'Кроссовер', 'Внедорожник', 'Универсал'] }
+        ];
+
+        function openQuizEditor(name) {
+            document.getElementById('quiz-name').textContent = name || 'Новый квиз';
+            renderQuiz();
+            openModal('modal-quiz');
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-steps');
+            if (!container) return;
+
+            container.innerHTML = quizSteps.map((step, i) => `
+                <div class="card" style="margin-bottom: 16px;">
+                    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Вопрос ${i + 1}</span>
+                        <button class="btn btn-secondary btn-sm btn-icon" onclick="removeQuizStep(${i})">×</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label class="form-label">Текст вопроса</label>
+                            <input type="text" class="form-control" value="${step.question}" onchange="updateQuizQuestion(${i}, this.value)">
+                        </div>
+                        <div class="form-label">Варианты ответов</div>
+                        ${step.answers.map((a, j) => `
+                            <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                                <input type="text" class="form-control" value="${a}" onchange="updateQuizAnswer(${i}, ${j}, this.value)">
+                                <button class="btn btn-secondary btn-sm btn-icon" onclick="removeQuizAnswer(${i}, ${j})">×</button>
+                            </div>
+                        `).join('')}
+                        <button class="btn btn-secondary btn-sm" onclick="addQuizAnswer(${i})">+ Добавить вариант</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addQuizStep() {
+            quizSteps.push({ question: '', answers: ['Вариант 1', 'Вариант 2'] });
+            renderQuiz();
+        }
+
+        function removeQuizStep(index) {
+            if (quizSteps.length > 1) {
+                quizSteps.splice(index, 1);
+                renderQuiz();
+            }
+        }
+
+        function updateQuizQuestion(index, value) {
+            quizSteps[index].question = value;
+        }
+
+        function updateQuizAnswer(stepIndex, answerIndex, value) {
+            quizSteps[stepIndex].answers[answerIndex] = value;
+        }
+
+        function addQuizAnswer(stepIndex) {
+            quizSteps[stepIndex].answers.push('Новый вариант');
+            renderQuiz();
+        }
+
+        function removeQuizAnswer(stepIndex, answerIndex) {
+            if (quizSteps[stepIndex].answers.length > 2) {
+                quizSteps[stepIndex].answers.splice(answerIndex, 1);
+                renderQuiz();
+            }
+        }
+
+        function saveQuiz() {
+            showToast('Квиз сохранён');
+            closeModal('modal-quiz');
+        }
+
+        // ========== LOYALTY TIER EDITOR ==========
+        function openTierEditor(tierName) {
+            document.getElementById('tier-name').value = tierName || '';
+            openModal('modal-tier');
+        }
+
+        function saveTier() {
+            const name = document.getElementById('tier-name').value;
+            showToast(`Уровень "${name}" сохранён`);
+            closeModal('modal-tier');
+        }
+
+        // ========== BOT SETTINGS ==========
+        function openBotSettings(platform) {
+            document.getElementById('bot-platform').textContent = platform;
+            openModal('modal-bot');
+        }
+
+        function saveBot() {
+            showToast('Настройки бота сохранены');
+            closeModal('modal-bot');
+        }
+
+        // ========== INTEGRATION SETTINGS ==========
+        function openIntegration(name) {
+            document.getElementById('integration-name').textContent = name;
+            openModal('modal-integration');
+        }
+
+        function saveIntegration() {
+            showToast('Интеграция настроена');
+            closeModal('modal-integration');
+        }
+
+        // ========== CDP FIELD EDITOR ==========
+        function openFieldEditor(fieldName) {
+            document.getElementById('field-name').value = fieldName || '';
+            document.getElementById('field-title').textContent = fieldName ? 'Редактировать поле' : 'Добавить поле';
+            openModal('modal-field');
+        }
+
+        function saveField() {
+            const name = document.getElementById('field-name').value;
+            showToast(`Поле "${name}" сохранено`);
+            closeModal('modal-field');
+        }
+
+        // ========== USER MANAGEMENT ==========
+        function openUserEditor(userName) {
+            document.getElementById('user-name').value = userName || '';
+            document.getElementById('user-title').textContent = userName ? 'Редактировать пользователя' : 'Добавить пользователя';
+            openModal('modal-user');
+        }
+
+        function saveUser() {
+            const name = document.getElementById('user-name').value;
+            showToast(`Пользователь "${name}" сохранён`);
+            closeModal('modal-user');
+        }
+
+        // ========== IMPORT/EXPORT ==========
+        function openImport() {
+            openModal('modal-import');
+        }
+
+        function startImport() {
+            showToast('Импорт запущен. Обработка может занять несколько минут.', 'info');
+            closeModal('modal-import');
+        }
+
+        function exportData() {
+            showToast('Экспорт начат. Файл будет скачан автоматически.', 'info');
+        }
+
+        // ========== DUPLICATE ==========
+        function duplicateItem(name) {
+            showToast(`Создана копия: ${name} (копия)`);
+        }
+
+        // ========== STOP SCENARIO ==========
+        function stopScenario(name) {
+            if (confirm(`Остановить сценарий "${name}"?`)) {
+                showToast(`Сценарий "${name}" остановлен`, 'info');
+            }
+        }
+
+        // ========== RECOMMENDATION BLOCK ==========
+        function openRecommendationEditor(name) {
+            document.getElementById('rec-name').textContent = name || 'Новый блок';
+            openModal('modal-recommendation');
+        }
+
+        function saveRecommendation() {
+            showToast('Блок рекомендаций сохранён');
+            closeModal('modal-recommendation');
+        }
+
+        // ========== INIT ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            initTabs();
+        });
+    </script>
+
+    <!-- LOGIN -->
+    <div id="login-screen" style="min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;">
+        <div style="background: var(--black); color: var(--white); display: flex; flex-direction: column; justify-content: center; padding: 80px;">
+            <div style="font-family: 'Instrument Serif', serif; font-size: 56px; letter-spacing: -0.03em; margin-bottom: 24px;">Rivvi</div>
+            <div style="font-size: 16px; color: var(--silver); max-width: 280px; line-height: 1.6;">Маркетинговая платформа для управления коммуникациями и лояльностью клиентов</div>
+            <div style="margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--charcoal);">
+                <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--stone); margin-bottom: 16px;">Модули платформы</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <span class="module-badge module-cdp">CDP</span>
+                    <span class="module-badge module-email">Email</span>
+                    <span class="module-badge module-push">Push</span>
+                    <span class="module-badge module-sms">SMS</span>
+                    <span class="module-badge module-loyalty">Лояльность</span>
+                    <span class="module-badge module-ml">ML</span>
+                </div>
+            </div>
+        </div>
+        <div style="display: flex; flex-direction: column; justify-content: center; padding: 80px;">
+            <form style="max-width: 360px;" onsubmit="event.preventDefault(); login();">
+                <div style="font-family: 'Instrument Serif', serif; font-size: 32px; margin-bottom: 8px;">Вход</div>
+                <div style="color: var(--stone); margin-bottom: 40px;">Административная панель</div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" value="admin@rivvi.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Пароль</label>
+                    <input type="password" class="form-control" value="password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Войти</button>
+                <div style="margin-top: 20px; padding: 16px; background: var(--cloud); font-size: 13px; color: var(--slate);">
+                    Прототип — нажмите «Войти»
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main-app" class="app-container" style="display: none;">
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-text">Rivvi</div>
+                <div class="logo-sub">Marketing Platform</div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section">Обзор</div>
+                <div class="nav-item active" onclick="showScreen('dashboard', this)">Главная</div>
+                <div class="nav-item" onclick="showScreen('configurator', this)" style="color: var(--amber);">Конфигуратор</div>
+                <div class="nav-item" onclick="showScreen('analytics', this)">Аналитика</div>
+
+                <div class="nav-section" id="section-cdp">CDP</div>
+                <div class="nav-item" id="nav-cdp" onclick="showScreen('cdp', this)">Профили клиентов</div>
+                <div class="nav-item" id="nav-segments" onclick="showScreen('segments', this)">Сегменты</div>
+                <div class="nav-item" id="nav-scenarios" onclick="showScreen('scenarios', this)">
+                    Сценарии
+                    <span class="nav-new">new</span>
+                </div>
+
+                <div class="nav-section" id="section-campaigns">Рассылки</div>
+                <div class="nav-item" id="nav-campaigns" onclick="showScreen('campaigns', this)">
+                    Кампании
+                    <span class="nav-count">3</span>
+                </div>
+                <div class="nav-item" id="nav-email" onclick="showScreen('email', this)">Email</div>
+                <div class="nav-item" id="nav-push" onclick="showScreen('push', this)">Push</div>
+                <div class="nav-item" id="nav-sms" onclick="showScreen('sms', this)">SMS / Viber</div>
+
+                <div class="nav-section" id="section-site">Сайт</div>
+                <div class="nav-item" id="nav-personalization" onclick="showScreen('personalization', this)">Персонализация</div>
+                <div class="nav-item" id="nav-recommendations" onclick="showScreen('recommendations', this)">
+                    ML-рекомендации
+                    <span class="nav-new">new</span>
+                </div>
+                <div class="nav-item" id="nav-quizzes" onclick="showScreen('quizzes', this)">Квизы</div>
+
+                <div class="nav-section" id="section-other">Прочее</div>
+                <div class="nav-item" id="nav-loyalty" onclick="showScreen('loyalty', this)">Лояльность</div>
+                <div class="nav-item" id="nav-bots" onclick="showScreen('bots', this)">Боты</div>
+                <div class="nav-item" id="nav-integrations" onclick="showScreen('integrations', this)">Интеграции</div>
+                <div class="nav-item" onclick="showScreen('users', this)">Пользователи</div>
+            </nav>
+
+            <div class="user-info">
+                <div class="user-avatar">АИ</div>
+                <div>
+                    <div class="user-name">Админ Иванов</div>
+                    <div class="user-role">Суперадмин</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <div class="page-title" id="page-title">Обзор платформы</div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary btn-sm">Настройки</button>
+                    <button class="btn btn-primary btn-sm">+ Создать</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- DASHBOARD -->
+                <div class="screen active" id="dashboard">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-value">124,573</div>
+                            <div class="stat-label">Профилей в CDP</div>
+                            <div class="stat-change up">+2,341 за неделю</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">23</div>
+                            <div class="stat-label">Активных сегментов</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Сценариев запущено</div>
+                            <div class="stat-change up">+3 новых</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">89.2%</div>
+                            <div class="stat-label">Email Deliverability</div>
+                            <div class="stat-change up">+1.2%</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Активные кампании</div>
+                                <button class="btn btn-primary btn-sm">+ Создать</button>
+                            </div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Кампания</th>
+                                        <th>Канал</th>
+                                        <th>Отправлено</th>
+                                        <th>Open Rate</th>
+                                        <th>CTR</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Welcome-цепочка</strong></td>
+                                        <td><span class="badge module-email">Email</span></td>
+                                        <td class="table-mono">12,456</td>
+                                        <td class="table-mono">42.3%</td>
+                                        <td class="table-mono">8.7%</td>
+                                        <td><button class="btn btn-secondary btn-sm">Открыть</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Реактивация 14 дней</strong></td>
+                                        <td><span class="badge module-push">Push</span></td>
+                                        <td class="table-mono">3,892</td>
+                                        <td class="table-mono">—</td>
+                                        <td class="table-mono">12.4%</td>
+                                        <td><button class="btn btn-secondary btn-sm">Открыть</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Брошенная корзина</strong></td>
+                                        <td><span class="badge module-sms">SMS</span></td>
+                                        <td class="table-mono">1,234</td>
+                                        <td class="table-mono">—</td>
+                                        <td class="table-mono">5.2%</td>
+                                        <td><button class="btn btn-secondary btn-sm">Открыть</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">Последние события</div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="timeline">
+                                        <div class="timeline-item">
+                                            <div class="timeline-time">10:34</div>
+                                            <div>Сценарий «Welcome» отправил 156 писем</div>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <div class="timeline-time">10:15</div>
+                                            <div>Сегмент «Новые» обновлён: +23 профиля</div>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <div class="timeline-time">09:45</div>
+                                            <div>Push-кампания завершена</div>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <div class="timeline-time">09:00</div>
+                                            <div>Импорт из CRM: 1,234 профиля</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">Модули</div>
+                                    <button class="btn btn-secondary btn-sm" onclick="showScreen('configurator', this)">Настроить</button>
+                                </div>
+                                <div class="card-body">
+                                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                        <span id="badge-cdp" class="badge badge-success">CDP активен</span>
+                                        <span id="badge-email" class="badge badge-success">Email активен</span>
+                                        <span id="badge-push" class="badge badge-success">Push активен</span>
+                                        <span id="badge-sms" class="badge badge-success">SMS активен</span>
+                                        <span id="badge-ml" class="badge badge-success">ML активен</span>
+                                        <span id="badge-loyalty" class="badge badge-success">Лояльность активна</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONFIGURATOR -->
+                <div class="screen" id="configurator">
+                    <div style="max-width: 800px;">
+                        <div class="alert alert-info" style="margin-top: 0;">
+                            <strong>Конфигуратор модулей</strong>
+                            Включайте и отключайте модули платформы. Изменения применяются мгновенно — отключённые модули исчезают из навигации.
+                        </div>
+
+                        <div style="display: flex; gap: 8px; margin-bottom: 24px;">
+                            <button class="btn btn-primary btn-sm" onclick="selectAllModules()">Включить все</button>
+                            <button class="btn btn-secondary btn-sm" onclick="deselectAllModules()">Отключить все</button>
+                            <button class="btn btn-secondary btn-sm" onclick="presetBasic()">Базовый (CDP + Email)</button>
+                            <button class="btn btn-secondary btn-sm" onclick="presetMarketing()">Маркетинг</button>
+                            <button class="btn btn-secondary btn-sm" onclick="presetMinimal()">Минимальный</button>
+                        </div>
+
+                            <!-- CDP -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">CDP — Customer Data Platform</div>
+                            </div>
+                            <div class="card-body">
+                                <label class="checkbox-item" style="margin-bottom: 16px;">
+                                    <input type="checkbox" id="check-cdp" checked onchange="toggleModule('cdp')">
+                                    <div>
+                                        <div style="font-weight: 600;">Единый профиль клиента</div>
+                                        <div style="font-size: 12px; color: var(--stone);">Сегментация, сценарии автоматизации, вычисляемые поля, отчёты</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                            <!-- Channels -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Каналы рассылок</div>
+                            </div>
+                            <div class="card-body">
+                                <label class="checkbox-item" style="margin-bottom: 16px; padding: 12px; border: 1px solid var(--cloud);">
+                                    <input type="checkbox" id="check-email" checked onchange="toggleModule('email')">
+                                    <div>
+                                        <div style="font-weight: 600;">Email-рассылки</div>
+                                        <div style="font-size: 12px; color: var(--stone);">HTML-письма, шаблоны, A/B тесты</div>
+                                    </div>
+                                </label>
+
+                                <label class="checkbox-item" style="margin-bottom: 16px; padding: 12px; border: 1px solid var(--cloud);">
+                                    <input type="checkbox" id="check-push" checked onchange="toggleModule('push')">
+                                    <div>
+                                        <div style="font-weight: 600;">Push-уведомления</div>
+                                        <div style="font-size: 12px; color: var(--stone);">Web Push и Mobile Push (iOS/Android)</div>
+                                    </div>
+                                </label>
+
+                                <label class="checkbox-item" style="padding: 12px; border: 1px solid var(--cloud);">
+                                    <input type="checkbox" id="check-sms" checked onchange="toggleModule('sms')">
+                                    <div>
+                                        <div style="font-weight: 600;">SMS / Viber / WhatsApp</div>
+                                        <div style="font-size: 12px; color: var(--stone);">Мессенджеры и SMS-рассылки</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                            <!-- Personalization -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Персонализация</div>
+                            </div>
+                            <div class="card-body">
+                                <label class="checkbox-item" style="margin-bottom: 16px; padding: 12px; border: 1px solid var(--cloud);">
+                                    <input type="checkbox" id="check-personalization" checked onchange="toggleModule('personalization')">
+                                    <div>
+                                        <div style="font-weight: 600;">Персонализация сайта</div>
+                                        <div style="font-size: 12px; color: var(--stone);">Попапы, баннеры, встроенные блоки и виджеты</div>
+                                    </div>
+                                </label>
+
+                                <label class="checkbox-item" style="margin-bottom: 16px; padding: 12px; border: 1px solid var(--cloud);">
+                                    <input type="checkbox" id="check-recommendations" checked onchange="toggleModule('recommendations')">
+                                    <div>
+                                        <div style="font-weight: 600;">ML-рекомендации</div>
+                                        <div style="font-size: 12px; color: var(--stone);">Товарные рекомендации на основе машинного обучения</div>
+                                    </div>
+                                </label>
+
+                                <label class="checkbox-item" style="padding: 12px; border: 1px solid var(--cloud);">
+                                    <input type="checkbox" id="check-quizzes" checked onchange="toggleModule('quizzes')">
+                                    <div>
+                                        <div style="font-weight: 600;">Квизы и опросы</div>
+                                        <div style="font-size: 12px; color: var(--stone);">Интерактивные квизы, NPS/CSAT опросы</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Loyalty & Integrations -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Дополнительные модули</div>
+                            </div>
+                            <div class="card-body">
+                                <label class="checkbox-item" style="margin-bottom: 16px; padding: 12px; border: 1px solid var(--cloud);">
+                                    <input type="checkbox" id="check-loyalty" checked onchange="toggleModule('loyalty')">
+                                    <div>
+                                        <div style="font-weight: 600;">Программа лояльности</div>
+                                        <div style="font-size: 12px; color: var(--stone);">Баллы, уровни, кэшбек, процессинг</div>
+                                    </div>
+                                </label>
+
+                                <label class="checkbox-item" style="margin-bottom: 16px; padding: 12px; border: 1px solid var(--cloud);">
+                                    <input type="checkbox" id="check-bots" checked onchange="toggleModule('bots')">
+                                    <div>
+                                        <div style="font-weight: 600;">Боты и чаты</div>
+                                        <div style="font-size: 12px; color: var(--stone);">Telegram, VK, WhatsApp боты</div>
+                                    </div>
+                                </label>
+
+                                <label class="checkbox-item" style="padding: 12px; border: 1px solid var(--cloud);">
+                                    <input type="checkbox" id="check-integrations" checked onchange="toggleModule('integrations')">
+                                    <div>
+                                        <div style="font-weight: 600;">Интеграции с рекламой</div>
+                                        <div style="font-size: 12px; color: var(--stone);">Яндекс.Директ, VK Реклама, Google Ads, myTarget</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning" style="margin-top: 16px;">
+                            <strong>Демо-режим</strong>
+                            Отключите модули чтобы увидеть как будет выглядеть платформа без них. Пункты меню и экраны исчезнут автоматически.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CDP -->
+                <div class="screen" id="cdp">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-value">124,573</div>
+                            <div class="stat-label">Всего профилей</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">89,234</div>
+                            <div class="stat-label">С email</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">67,891</div>
+                            <div class="stat-label">С телефоном</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">45,123</div>
+                            <div class="stat-label">С push-токеном</div>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" class="filter-input search-input" placeholder="Поиск по email, телефону, ID...">
+                        <select class="filter-select">
+                            <option>Все источники</option>
+                            <option>Сайт</option>
+                            <option>Приложение</option>
+                            <option>CRM импорт</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>Все каналы</option>
+                            <option>Есть email</option>
+                            <option>Есть телефон</option>
+                            <option>Есть push</option>
+                        </select>
+                        <button class="btn btn-primary">Найти</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Профили клиентов</div>
+                            <div>
+                                <button class="btn btn-secondary btn-sm" onclick="exportData()">Экспорт</button>
+                                <button class="btn btn-primary btn-sm" onclick="openImport()">+ Импорт</button>
+                            </div>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Клиент</th>
+                                    <th>Каналы</th>
+                                    <th>Источник</th>
+                                    <th>Сегменты</th>
+                                    <th>Последняя активность</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="clickable" onclick="openProfile(0)">
+                                    <td class="table-mono">#CDP-12345</td>
+                                    <td>
+                                        <div><strong>Алексей Иванов</strong></div>
+                                        <div style="font-size: 12px; color: var(--stone);">alexey@example.com</div>
+                                    </td>
+                                    <td>
+                                        <span class="badge module-email">E</span>
+                                        <span class="badge module-push">P</span>
+                                        <span class="badge module-sms">S</span>
+                                    </td>
+                                    <td>Сайт</td>
+                                    <td>
+                                        <span class="badge badge-info">Новые</span>
+                                        <span class="badge badge-purple">VIP</span>
+                                    </td>
+                                    <td class="table-mono">Сегодня, 10:34</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); openProfile(0)">Профиль</button></td>
+                                </tr>
+                                <tr class="clickable" onclick="openProfile(1)">
+                                    <td class="table-mono">#CDP-12344</td>
+                                    <td>
+                                        <div><strong>Мария Петрова</strong></div>
+                                        <div style="font-size: 12px; color: var(--stone);">+7 900 123-45-67</div>
+                                    </td>
+                                    <td>
+                                        <span class="badge module-sms">S</span>
+                                    </td>
+                                    <td>CRM</td>
+                                    <td>
+                                        <span class="badge badge-warning">Неактивные</span>
+                                    </td>
+                                    <td class="table-mono">7 дней назад</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); openProfile(1)">Профиль</button></td>
+                                </tr>
+                                <tr class="clickable" onclick="openProfile(2)">
+                                    <td class="table-mono">#CDP-12343</td>
+                                    <td>
+                                        <div><strong>Сергей Козлов</strong></div>
+                                        <div style="font-size: 12px; color: var(--stone);">sergey@cars.com</div>
+                                    </td>
+                                    <td>
+                                        <span class="badge module-email">E</span>
+                                        <span class="badge module-push">P</span>
+                                    </td>
+                                    <td>Приложение</td>
+                                    <td>
+                                        <span class="badge badge-success">Активные</span>
+                                    </td>
+                                    <td class="table-mono">Вчера, 18:30</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); openProfile(2)">Профиль</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Вычисляемые поля</div>
+                            <button class="btn btn-primary btn-sm" onclick="openFieldEditor()">+ Добавить поле</button>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Поле</th>
+                                        <th>Формула</th>
+                                        <th>Тип</th>
+                                        <th>Заполнено</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>LTV</strong></td>
+                                        <td class="table-mono">SUM(orders.total)</td>
+                                        <td>Число</td>
+                                        <td class="table-mono">89%</td>
+                                        <td><button class="btn btn-secondary btn-sm" onclick="openFieldEditor('LTV')">Изменить</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Дней с регистрации</strong></td>
+                                        <td class="table-mono">DATEDIFF(NOW(), created_at)</td>
+                                        <td>Число</td>
+                                        <td class="table-mono">100%</td>
+                                        <td><button class="btn btn-secondary btn-sm" onclick="openFieldEditor('Дней с регистрации')">Изменить</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Любимая категория</strong></td>
+                                        <td class="table-mono">MODE(views.category)</td>
+                                        <td>Строка</td>
+                                        <td class="table-mono">67%</td>
+                                        <td><button class="btn btn-secondary btn-sm" onclick="openFieldEditor('Любимая категория')">Изменить</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEGMENTS -->
+                <div class="screen" id="segments">
+                    <div class="tabs">
+                        <div class="tab active">Все сегменты</div>
+                        <div class="tab">Динамические</div>
+                        <div class="tab">Статические</div>
+                        <div class="tab">ML-сегменты</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Конструктор сегмента</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Название сегмента</label>
+                                <input type="text" class="form-control" placeholder="Например: Активные покупатели">
+                            </div>
+
+                            <div class="segment-builder">
+                                <div class="condition-group">
+                                    <div class="condition-row">
+                                        <select class="filter-select" style="min-width: 180px;">
+                                            <option>Дата регистрации</option>
+                                            <option>Последний визит</option>
+                                            <option>Количество заказов</option>
+                                            <option>Сумма заказов (LTV)</option>
+                                            <option>Email открытий</option>
+                                            <option>Push кликов</option>
+                                            <option>Любимая категория</option>
+                                        </select>
+                                        <select class="filter-select">
+                                            <option>равно</option>
+                                            <option>не равно</option>
+                                            <option>больше</option>
+                                            <option>меньше</option>
+                                            <option>в диапазоне</option>
+                                            <option>содержит</option>
+                                        </select>
+                                        <input type="text" class="filter-input" placeholder="Значение" style="width: 120px;">
+                                        <button class="btn btn-secondary btn-sm btn-icon">×</button>
+                                    </div>
+                                </div>
+
+                                <div class="condition-operator">
+                                    <button class="btn btn-secondary btn-sm">+ И (AND)</button>
+                                    <button class="btn btn-secondary btn-sm">+ ИЛИ (OR)</button>
+                                </div>
+
+                                <button class="btn btn-secondary">+ Добавить условие</button>
+                            </div>
+
+                            <div class="segment-result">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div class="segment-count">~12,456 профилей</div>
+                                        <div style="font-size: 12px; color: var(--silver); margin-top: 4px;">10% от базы</div>
+                                    </div>
+                                    <div>
+                                        <span class="badge module-email">Email: 11,234</span>
+                                        <span class="badge module-push">Push: 8,901</span>
+                                        <span class="badge module-sms">SMS: 6,789</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 8px;">
+                                <button class="btn btn-primary" onclick="showToast('Сегмент сохранён')">Сохранить сегмент</button>
+                                <button class="btn btn-secondary" onclick="openEmailEditor('Рассылка по сегменту')">Отправить рассылку</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Сохранённые сегменты</div>
+                            <button class="btn btn-primary btn-sm" onclick="renderSegmentBuilder(); openModal('modal-segment')">+ Создать</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Сегмент</th>
+                                    <th>Тип</th>
+                                    <th>Условия</th>
+                                    <th>Размер</th>
+                                    <th>Обновлён</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Новые пользователи</strong></td>
+                                    <td><span class="badge badge-info">Динамический</span></td>
+                                    <td class="table-mono">Регистрация ≤ 7 дней</td>
+                                    <td class="table-mono">2,341</td>
+                                    <td class="table-mono">Авто</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm" onclick="openEmailEditor('Рассылка: Новые пользователи')">Рассылка</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="renderSegmentBuilder(); openModal('modal-segment')">Изменить</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Активные покупатели</strong></td>
+                                    <td><span class="badge badge-info">Динамический</span></td>
+                                    <td class="table-mono">Заказов ≥ 2 AND LTV ≥ 5000</td>
+                                    <td class="table-mono">8,912</td>
+                                    <td class="table-mono">Авто</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm" onclick="openEmailEditor('Рассылка: Активные покупатели')">Рассылка</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="renderSegmentBuilder(); openModal('modal-segment')">Изменить</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Риск оттока</strong></td>
+                                    <td><span class="badge badge-purple">ML</span></td>
+                                    <td class="table-mono">churn_score ≥ 0.7</td>
+                                    <td class="table-mono">1,456</td>
+                                    <td class="table-mono">Ежедневно</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm" onclick="openEmailEditor('Рассылка: Риск оттока')">Рассылка</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="renderSegmentBuilder(); openModal('modal-segment')">Изменить</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Неактивные 30+ дней</strong></td>
+                                    <td><span class="badge badge-info">Динамический</span></td>
+                                    <td class="table-mono">Последний визит ≥ 30 дней</td>
+                                    <td class="table-mono">15,678</td>
+                                    <td class="table-mono">Авто</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm" onclick="openEmailEditor('Рассылка: Неактивные')">Рассылка</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="renderSegmentBuilder(); openModal('modal-segment')">Изменить</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SCENARIOS -->
+                <div class="screen" id="scenarios">
+                    <div class="alert alert-info">
+                        <strong>Сценарии автоматизации</strong>
+                        Создавайте триггерные цепочки для автоматической коммуникации с клиентами на основе их действий и данных.
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Конструктор сценария</div>
+                            <button class="btn btn-primary btn-sm" onclick="showToast('Сценарий сохранён')">Сохранить</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Название</label>
+                                    <input type="text" class="form-control" value="Welcome-цепочка">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Статус</label>
+                                    <select class="form-control">
+                                        <option>Активен</option>
+                                        <option>Приостановлен</option>
+                                        <option>Черновик</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="scenario-canvas">
+                            <!-- Column 1: Main flow -->
+                            <div class="scenario-column">
+                                <div class="scenario-node node-trigger">
+                                    <div class="scenario-node-type">Триггер</div>
+                                    <div class="scenario-node-title">Регистрация</div>
+                                    <div style="font-size: 12px; color: var(--stone);">Новый пользователь в CDP</div>
+                                </div>
+                                <div class="scenario-arrow">↓</div>
+                                <div class="scenario-node node-wait">
+                                    <div class="scenario-node-type">Ожидание</div>
+                                    <div class="scenario-node-title">5 минут</div>
+                                </div>
+                                <div class="scenario-arrow">↓</div>
+                                <div class="scenario-node node-action">
+                                    <div class="scenario-node-type">Действие</div>
+                                    <div class="scenario-node-title">Email: Добро пожаловать</div>
+                                    <div style="font-size: 12px; color: var(--stone);">Шаблон: welcome_1</div>
+                                </div>
+                            </div>
+
+                            <!-- Column 2: Condition branch -->
+                            <div class="scenario-column">
+                                <div class="scenario-node node-condition">
+                                    <div class="scenario-node-type">Условие</div>
+                                    <div class="scenario-node-title">Email открыт?</div>
+                                    <div style="font-size: 12px; color: var(--stone);">Ждать 24 часа</div>
+                                </div>
+                                <div class="scenario-arrow">↓ Да</div>
+                                <div class="scenario-node node-action">
+                                    <div class="scenario-node-type">Действие</div>
+                                    <div class="scenario-node-title">Email: Полезные советы</div>
+                                    <div style="font-size: 12px; color: var(--stone);">Шаблон: tips_1</div>
+                                </div>
+                            </div>
+
+                            <!-- Column 3: Alternative branch -->
+                            <div class="scenario-column">
+                                <div class="scenario-node node-action">
+                                    <div class="scenario-node-type">Действие (Нет)</div>
+                                    <div class="scenario-node-title">Push: Напоминание</div>
+                                    <div style="font-size: 12px; color: var(--stone);">Откройте письмо</div>
+                                </div>
+                                <div class="scenario-arrow">↓</div>
+                                <div class="scenario-node node-wait">
+                                    <div class="scenario-node-type">Ожидание</div>
+                                    <div class="scenario-node-title">1 день</div>
+                                </div>
+                                <div class="scenario-arrow">↓</div>
+                                <div class="scenario-node node-action">
+                                    <div class="scenario-node-type">Действие</div>
+                                    <div class="scenario-node-title">SMS: Последний шанс</div>
+                                    <div style="font-size: 12px; color: var(--stone);">Финальное напоминание</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Активные сценарии</div>
+                            <button class="btn btn-primary btn-sm" onclick="openScenarioEditor('Новый сценарий')">+ Создать</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Сценарий</th>
+                                    <th>Триггер</th>
+                                    <th>Шагов</th>
+                                    <th>В процессе</th>
+                                    <th>Завершено</th>
+                                    <th>Конверсия</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Welcome-цепочка</strong></td>
+                                    <td>Регистрация</td>
+                                    <td class="table-mono">5</td>
+                                    <td class="table-mono">234</td>
+                                    <td class="table-mono">12,456</td>
+                                    <td class="table-mono">34.5%</td>
+                                    <td>
+                                        <button class="btn btn-secondary btn-sm" onclick="openScenarioEditor('Welcome-цепочка')">Открыть</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="stopScenario('Welcome-цепочка')">Стоп</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Брошенная корзина</strong></td>
+                                    <td>Корзина без заказа</td>
+                                    <td class="table-mono">3</td>
+                                    <td class="table-mono">89</td>
+                                    <td class="table-mono">5,678</td>
+                                    <td class="table-mono">12.3%</td>
+                                    <td>
+                                        <button class="btn btn-secondary btn-sm" onclick="openScenarioEditor('Брошенная корзина')">Открыть</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="stopScenario('Брошенная корзина')">Стоп</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Реактивация</strong></td>
+                                    <td>Нет визита 14 дней</td>
+                                    <td class="table-mono">4</td>
+                                    <td class="table-mono">567</td>
+                                    <td class="table-mono">8,901</td>
+                                    <td class="table-mono">8.7%</td>
+                                    <td>
+                                        <button class="btn btn-secondary btn-sm" onclick="openScenarioEditor('Реактивация')">Открыть</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="stopScenario('Реактивация')">Стоп</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CAMPAIGNS -->
+                <div class="screen" id="campaigns">
+                    <div class="tabs">
+                        <div class="tab active">Все</div>
+                        <div class="tab">Запланированные</div>
+                        <div class="tab">Отправленные</div>
+                        <div class="tab">Черновики</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Создать кампанию</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Выберите канал</label>
+                                <div class="channel-grid">
+                                    <div class="channel-card selected" onclick="this.parentElement.querySelectorAll('.channel-card').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">
+                                        <div class="channel-icon">E</div>
+                                        <div class="channel-name">Email</div>
+                                        <div class="channel-desc">Письма с HTML-шаблонами</div>
+                                    </div>
+                                    <div class="channel-card" onclick="this.parentElement.querySelectorAll('.channel-card').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">
+                                        <div class="channel-icon">W</div>
+                                        <div class="channel-name">Web Push</div>
+                                        <div class="channel-desc">Браузерные уведомления</div>
+                                    </div>
+                                    <div class="channel-card" onclick="this.parentElement.querySelectorAll('.channel-card').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">
+                                        <div class="channel-icon">M</div>
+                                        <div class="channel-name">Mobile Push</div>
+                                        <div class="channel-desc">Для iOS и Android</div>
+                                    </div>
+                                    <div class="channel-card" onclick="this.parentElement.querySelectorAll('.channel-card').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">
+                                        <div class="channel-icon">S</div>
+                                        <div class="channel-name">SMS</div>
+                                        <div class="channel-desc">Текстовые сообщения</div>
+                                    </div>
+                                    <div class="channel-card" onclick="this.parentElement.querySelectorAll('.channel-card').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">
+                                        <div class="channel-icon">V</div>
+                                        <div class="channel-name">Viber</div>
+                                        <div class="channel-desc">Сообщения в Viber</div>
+                                    </div>
+                                    <div class="channel-card" onclick="this.parentElement.querySelectorAll('.channel-card').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">
+                                        <div class="channel-icon">T</div>
+                                        <div class="channel-name">Telegram</div>
+                                        <div class="channel-desc">Через бота</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Сегмент</label>
+                                    <select class="form-control">
+                                        <option>Все подписчики (89,234)</option>
+                                        <option>Новые пользователи (2,341)</option>
+                                        <option>Активные покупатели (8,912)</option>
+                                        <option>Неактивные 30+ дней (15,678)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Отправка</label>
+                                    <select class="form-control">
+                                        <option>Сейчас</option>
+                                        <option>По расписанию</option>
+                                        <option>По часовому поясу получателя</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" onclick="openEmailEditor('Новая кампания')">Продолжить</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Недавние кампании</div>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Кампания</th>
+                                    <th>Канал</th>
+                                    <th>Сегмент</th>
+                                    <th>Отправлено</th>
+                                    <th>Доставлено</th>
+                                    <th>Открыто</th>
+                                    <th>Клики</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Новогодняя акция</strong></td>
+                                    <td><span class="badge module-email">Email</span></td>
+                                    <td>Все подписчики</td>
+                                    <td class="table-mono">89,234</td>
+                                    <td class="table-mono">87,123 (97.6%)</td>
+                                    <td class="table-mono">38,456 (44.1%)</td>
+                                    <td class="table-mono">5,678 (6.5%)</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openReport(0)">Отчёт</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Flash Sale</strong></td>
+                                    <td><span class="badge module-push">Push</span></td>
+                                    <td>Активные</td>
+                                    <td class="table-mono">45,123</td>
+                                    <td class="table-mono">44,890 (99.5%)</td>
+                                    <td class="table-mono">—</td>
+                                    <td class="table-mono">8,901 (19.8%)</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openReport(1)">Отчёт</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Подтверждение заказа</strong></td>
+                                    <td><span class="badge module-sms">SMS</span></td>
+                                    <td>Триггер</td>
+                                    <td class="table-mono">12,345</td>
+                                    <td class="table-mono">12,301 (99.6%)</td>
+                                    <td class="table-mono">—</td>
+                                    <td class="table-mono">—</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openReport(2)">Отчёт</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="screen" id="email">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-value">89,234</div>
+                            <div class="stat-label">Подписчиков</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">42.3%</div>
+                            <div class="stat-label">Avg Open Rate</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">6.8%</div>
+                            <div class="stat-label">Avg CTR</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">0.12%</div>
+                            <div class="stat-label">Отписки</div>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <div class="tab active">Шаблоны</div>
+                        <div class="tab">Редактор</div>
+                        <div class="tab">Настройки</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Шаблоны писем</div>
+                            <button class="btn btn-primary btn-sm" onclick="openEmailEditor('Новый шаблон')">+ Создать</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Шаблон</th>
+                                    <th>Тип</th>
+                                    <th>Использований</th>
+                                    <th>Avg Open</th>
+                                    <th>Avg CTR</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Welcome Email</strong></td>
+                                    <td><span class="badge badge-info">Триггерный</span></td>
+                                    <td class="table-mono">12,456</td>
+                                    <td class="table-mono">58.3%</td>
+                                    <td class="table-mono">12.4%</td>
+                                    <td>
+                                        <button class="btn btn-secondary btn-sm" onclick="openEmailEditor('Welcome Email')">Изменить</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="duplicateItem('Welcome Email')">Дубликат</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Промо-рассылка</strong></td>
+                                    <td><span class="badge badge-neutral">Массовый</span></td>
+                                    <td class="table-mono">45</td>
+                                    <td class="table-mono">38.7%</td>
+                                    <td class="table-mono">5.2%</td>
+                                    <td>
+                                        <button class="btn btn-secondary btn-sm" onclick="openEmailEditor('Промо-рассылка')">Изменить</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="duplicateItem('Промо-рассылка')">Дубликат</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Брошенная корзина</strong></td>
+                                    <td><span class="badge badge-info">Триггерный</span></td>
+                                    <td class="table-mono">5,678</td>
+                                    <td class="table-mono">45.1%</td>
+                                    <td class="table-mono">18.9%</td>
+                                    <td>
+                                        <button class="btn btn-secondary btn-sm" onclick="openEmailEditor('Брошенная корзина')">Изменить</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="duplicateItem('Брошенная корзина')">Дубликат</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PUSH -->
+                <div class="screen" id="push">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-value">45,123</div>
+                            <div class="stat-label">Web Push подписчиков</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">67,890</div>
+                            <div class="stat-label">Mobile Push</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">15.4%</div>
+                            <div class="stat-label">Avg CTR</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">98.2%</div>
+                            <div class="stat-label">Delivery Rate</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Создать Push-уведомление</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div>
+                                    <div class="form-group">
+                                        <label class="form-label">Заголовок</label>
+                                        <input type="text" class="form-control" placeholder="Максимум 50 символов">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Текст</label>
+                                        <textarea class="form-control" rows="3" placeholder="Максимум 120 символов"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">URL при клике</label>
+                                        <input type="text" class="form-control" placeholder="https://...">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Изображение</label>
+                                        <input type="file" class="form-control">
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="form-group">
+                                        <label class="form-label">Предпросмотр</label>
+                                        <div style="background: var(--cloud); padding: 20px;">
+                                            <div style="background: var(--white); padding: 12px; border: 1px solid var(--fog); max-width: 300px;">
+                                                <div style="font-weight: 600; font-size: 13px; margin-bottom: 4px;">Заголовок уведомления</div>
+                                                <div style="font-size: 12px; color: var(--stone);">Текст push-уведомления будет здесь...</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SMS -->
+                <div class="screen" id="sms">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-value">67,891</div>
+                            <div class="stat-label">Номеров в базе</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">12,345</div>
+                            <div class="stat-label">SMS отправлено</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">99.2%</div>
+                            <div class="stat-label">Доставляемость</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">₽2.80</div>
+                            <div class="stat-label">Avg цена SMS</div>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <div class="tab active">SMS</div>
+                        <div class="tab">Viber</div>
+                        <div class="tab">WhatsApp</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Создать SMS</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Отправитель</label>
+                                    <select class="form-control">
+                                        <option>RIVVI</option>
+                                        <option>INFO</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Сегмент</label>
+                                    <select class="form-control">
+                                        <option>Все с телефоном (67,891)</option>
+                                        <option>Новые (1,234)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Текст сообщения</label>
+                                <textarea class="form-control" rows="3" placeholder="Используйте {{имя}} для персонализации"></textarea>
+                                <div style="font-size: 11px; color: var(--stone); margin-top: 4px;">0 символов · 0 частей · ~₽0</div>
+                            </div>
+                            <button class="btn btn-primary">Отправить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERSONALIZATION -->
+                <div class="screen" id="personalization">
+                    <div class="tabs">
+                        <div class="tab active">Попапы</div>
+                        <div class="tab">Баннеры</div>
+                        <div class="tab">Встроенные блоки</div>
+                        <div class="tab">Виджеты</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Конструктор попапа</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div>
+                                    <div class="form-group">
+                                        <label class="form-label">Заголовок</label>
+                                        <input type="text" class="form-control" value="Скидка 10% на первый заказ!">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Текст</label>
+                                        <textarea class="form-control" rows="2">Подпишитесь на рассылку и получите промокод</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Кнопка</label>
+                                        <input type="text" class="form-control" value="Получить скидку">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Показывать</label>
+                                        <div class="checkbox-group">
+                                            <label class="checkbox-item"><input type="checkbox" checked> Новым посетителям</label>
+                                            <label class="checkbox-item"><input type="checkbox"> При выходе</label>
+                                            <label class="checkbox-item"><input type="checkbox"> Через 30 сек</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="form-group">
+                                        <label class="form-label">Предпросмотр</label>
+                                        <div class="popup-preview">
+                                            <div class="popup-mock">
+                                                <div class="popup-mock-title">Скидка 10% на первый заказ!</div>
+                                                <div class="popup-mock-text">Подпишитесь на рассылку и получите промокод</div>
+                                                <input type="email" class="form-control" placeholder="Email" style="margin-bottom: 12px;">
+                                                <button class="btn btn-primary" style="width: 100%;">Получить скидку</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Активные элементы</div>
+                            <button class="btn btn-primary btn-sm" onclick="openPopupEditor('Новый попап')">+ Создать</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Элемент</th>
+                                    <th>Тип</th>
+                                    <th>Показов</th>
+                                    <th>Конверсия</th>
+                                    <th>Статус</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Welcome попап</strong></td>
+                                    <td>Попап</td>
+                                    <td class="table-mono">45,678</td>
+                                    <td class="table-mono">3.2%</td>
+                                    <td><span class="badge badge-success">Активен</span></td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openPopupEditor('Welcome попап')">Изменить</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Exit-intent</strong></td>
+                                    <td>Попап</td>
+                                    <td class="table-mono">12,345</td>
+                                    <td class="table-mono">5.8%</td>
+                                    <td><span class="badge badge-success">Активен</span></td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openPopupEditor('Exit-intent')">Изменить</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Промо-баннер</strong></td>
+                                    <td>Баннер</td>
+                                    <td class="table-mono">89,012</td>
+                                    <td class="table-mono">1.2%</td>
+                                    <td><span class="badge badge-success">Активен</span></td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openPopupEditor('Промо-баннер')">Изменить</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- RECOMMENDATIONS -->
+                <div class="screen" id="recommendations">
+                    <div class="alert alert-info">
+                        <strong>ML-рекомендации</strong>
+                        Персонализированные товарные рекомендации на основе поведения пользователей и машинного обучения.
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-value">12.4%</div>
+                            <div class="stat-label">CTR рекомендаций</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">8.2%</div>
+                            <div class="stat-label">Конверсия в покупку</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">₽234K</div>
+                            <div class="stat-label">Доход от рекомендаций</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Активных блоков</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Алгоритмы рекомендаций</div>
+                            <button class="btn btn-primary btn-sm" onclick="openRecommendationEditor('Новый блок')">+ Создать блок</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Алгоритм</th>
+                                    <th>Описание</th>
+                                    <th>Использований</th>
+                                    <th>CTR</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Похожие товары</strong></td>
+                                    <td>На основе просматриваемого товара</td>
+                                    <td class="table-mono">234,567</td>
+                                    <td class="table-mono">14.2%</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openRecommendationEditor('Похожие товары')">Настроить</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Персональные</strong></td>
+                                    <td>На основе истории просмотров</td>
+                                    <td class="table-mono">123,456</td>
+                                    <td class="table-mono">18.7%</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openRecommendationEditor('Персональные')">Настроить</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>С этим покупают</strong></td>
+                                    <td>Collaborative filtering</td>
+                                    <td class="table-mono">89,012</td>
+                                    <td class="table-mono">22.3%</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openRecommendationEditor('С этим покупают')">Настроить</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Популярное</strong></td>
+                                    <td>Топ по продажам</td>
+                                    <td class="table-mono">345,678</td>
+                                    <td class="table-mono">8.9%</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openRecommendationEditor('Популярное')">Настроить</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- LOYALTY -->
+                <div class="screen" id="loyalty">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-value">45,678</div>
+                            <div class="stat-label">Участников</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">₽12.3M</div>
+                            <div class="stat-label">Баллов начислено</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">₽8.9M</div>
+                            <div class="stat-label">Баллов списано</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">+23%</div>
+                            <div class="stat-label">Repeat Rate</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Уровни программы</div>
+                            <button class="btn btn-primary btn-sm" onclick="openTierEditor('')">+ Добавить</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="loyalty-tier">
+                                <div class="loyalty-tier-icon tier-bronze">B</div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600;">Bronze</div>
+                                    <div style="font-size: 12px; color: var(--stone);">Базовый уровень</div>
+                                </div>
+                                <div class="table-mono">0 — 5,000 ₽</div>
+                                <div class="table-mono">3% кэшбек</div>
+                                <button class="btn btn-secondary btn-sm" onclick="openTierEditor('Bronze')">Изменить</button>
+                            </div>
+                            <div class="loyalty-tier">
+                                <div class="loyalty-tier-icon tier-silver">S</div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600;">Silver</div>
+                                    <div style="font-size: 12px; color: var(--stone);">12,345 участников</div>
+                                </div>
+                                <div class="table-mono">5,000 — 20,000 ₽</div>
+                                <div class="table-mono">5% кэшбек</div>
+                                <button class="btn btn-secondary btn-sm" onclick="openTierEditor('Silver')">Изменить</button>
+                            </div>
+                            <div class="loyalty-tier">
+                                <div class="loyalty-tier-icon tier-gold">G</div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600;">Gold</div>
+                                    <div style="font-size: 12px; color: var(--stone);">5,678 участников</div>
+                                </div>
+                                <div class="table-mono">20,000 — 50,000 ₽</div>
+                                <div class="table-mono">7% кэшбек</div>
+                                <button class="btn btn-secondary btn-sm" onclick="openTierEditor('Gold')">Изменить</button>
+                            </div>
+                            <div class="loyalty-tier">
+                                <div class="loyalty-tier-icon tier-platinum">P</div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600;">Platinum</div>
+                                    <div style="font-size: 12px; color: var(--stone);">1,234 участника</div>
+                                </div>
+                                <div class="table-mono">50,000+ ₽</div>
+                                <div class="table-mono">10% кэшбек</div>
+                                <button class="btn btn-secondary btn-sm" onclick="openTierEditor('Platinum')">Изменить</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Правила начисления</div>
+                            <button class="btn btn-primary btn-sm" onclick="showToast('Добавьте новое правило начисления')">+ Добавить</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Правило</th>
+                                    <th>Событие</th>
+                                    <th>Начисление</th>
+                                    <th>Статус</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>За покупку</strong></td>
+                                    <td>order.completed</td>
+                                    <td class="table-mono">1 балл = 1 ₽</td>
+                                    <td><span class="badge badge-success">Активно</span></td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="showToast('Редактирование правила')">Изменить</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>День рождения</strong></td>
+                                    <td>birthday</td>
+                                    <td class="table-mono">500 баллов</td>
+                                    <td><span class="badge badge-success">Активно</span></td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="showToast('Редактирование правила')">Изменить</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Отзыв</strong></td>
+                                    <td>review.created</td>
+                                    <td class="table-mono">100 баллов</td>
+                                    <td><span class="badge badge-success">Активно</span></td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="showToast('Редактирование правила')">Изменить</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- BOTS -->
+                <div class="screen" id="bots">
+                    <div class="tabs">
+                        <div class="tab active">Telegram</div>
+                        <div class="tab">VK</div>
+                        <div class="tab">WhatsApp</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Telegram Bot</div>
+                            <span class="badge badge-success">Подключен</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Bot Username</label>
+                                    <input type="text" class="form-control" value="@RivviBot" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Подписчиков</label>
+                                    <input type="text" class="form-control" value="12,345" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Сценарии бота</div>
+                            <button class="btn btn-primary btn-sm" onclick="openBotSettings('Telegram')">+ Создать</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Команда</th>
+                                    <th>Описание</th>
+                                    <th>Использований</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="table-mono">/start</td>
+                                    <td>Приветствие и регистрация</td>
+                                    <td class="table-mono">12,345</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openBotSettings('Telegram')">Изменить</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="table-mono">/status</td>
+                                    <td>Статус заказа</td>
+                                    <td class="table-mono">5,678</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openBotSettings('Telegram')">Изменить</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="table-mono">/bonus</td>
+                                    <td>Баланс бонусов</td>
+                                    <td class="table-mono">3,456</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openBotSettings('Telegram')">Изменить</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- QUIZZES -->
+                <div class="screen" id="quizzes">
+                    <div class="tabs">
+                        <div class="tab active">Квизы</div>
+                        <div class="tab">NPS опросы</div>
+                        <div class="tab">CSAT</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Конструктор квиза</div>
+                            <button class="btn btn-primary btn-sm" onclick="showToast('Квиз сохранён')">Сохранить</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Название</label>
+                                <input type="text" class="form-control" value="Подбор автомобиля">
+                            </div>
+
+                            <div style="margin-left: 24px;">
+                                <div class="quiz-step">
+                                    <div class="quiz-step-number">1</div>
+                                    <div class="form-group">
+                                        <label class="form-label">Вопрос</label>
+                                        <input type="text" class="form-control" value="Для каких целей вам нужен автомобиль?">
+                                    </div>
+                                    <div class="quiz-option">
+                                        <input type="radio" name="q1">
+                                        <span>Для города</span>
+                                    </div>
+                                    <div class="quiz-option">
+                                        <input type="radio" name="q1">
+                                        <span>Для загорода</span>
+                                    </div>
+                                    <div class="quiz-option">
+                                        <input type="radio" name="q1">
+                                        <span>Универсальный</span>
+                                    </div>
+                                </div>
+
+                                <div class="quiz-step">
+                                    <div class="quiz-step-number">2</div>
+                                    <div class="form-group">
+                                        <label class="form-label">Вопрос</label>
+                                        <input type="text" class="form-control" value="Какой бюджет вы рассматриваете?">
+                                    </div>
+                                    <div class="quiz-option">
+                                        <input type="radio" name="q2">
+                                        <span>До 1 млн ₽</span>
+                                    </div>
+                                    <div class="quiz-option">
+                                        <input type="radio" name="q2">
+                                        <span>1-3 млн ₽</span>
+                                    </div>
+                                    <div class="quiz-option">
+                                        <input type="radio" name="q2">
+                                        <span>Более 3 млн ₽</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-secondary" style="margin-left: 24px;" onclick="showToast('Шаг добавлен')">+ Добавить шаг</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Активные квизы</div>
+                            <button class="btn btn-primary btn-sm" onclick="openQuizEditor('Новый квиз')">+ Создать</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Квиз</th>
+                                    <th>Шагов</th>
+                                    <th>Прошли</th>
+                                    <th>Конверсия</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Подбор автомобиля</strong></td>
+                                    <td class="table-mono">5</td>
+                                    <td class="table-mono">2,345</td>
+                                    <td class="table-mono">34.5%</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openQuizEditor('Подбор автомобиля')">Изменить</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Оценка авто</strong></td>
+                                    <td class="table-mono">3</td>
+                                    <td class="table-mono">1,234</td>
+                                    <td class="table-mono">56.7%</td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openQuizEditor('Оценка авто')">Изменить</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- INTEGRATIONS -->
+                <div class="screen" id="integrations">
+                    <div class="tabs">
+                        <div class="tab active">Рекламные кабинеты</div>
+                        <div class="tab">CRM</div>
+                        <div class="tab">Аналитика</div>
+                        <div class="tab">API</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Подключённые интеграции</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="integration-grid">
+                                <div class="integration-card" onclick="openIntegration('Яндекс.Директ')" style="cursor: pointer;">
+                                    <div class="integration-logo">Я</div>
+                                    <div class="integration-name">Яндекс.Директ</div>
+                                    <div class="integration-status" style="color: var(--green);">Подключен</div>
+                                </div>
+                                <div class="integration-card" onclick="openIntegration('VK Реклама')" style="cursor: pointer;">
+                                    <div class="integration-logo">VK</div>
+                                    <div class="integration-name">VK Реклама</div>
+                                    <div class="integration-status" style="color: var(--green);">Подключен</div>
+                                </div>
+                                <div class="integration-card" onclick="openIntegration('Google Ads')" style="cursor: pointer;">
+                                    <div class="integration-logo">G</div>
+                                    <div class="integration-name">Google Ads</div>
+                                    <div class="integration-status">Не подключен</div>
+                                </div>
+                                <div class="integration-card" onclick="openIntegration('myTarget')" style="cursor: pointer;">
+                                    <div class="integration-logo">MT</div>
+                                    <div class="integration-name">myTarget</div>
+                                    <div class="integration-status">Не подключен</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>Возможности интеграций</strong>
+                        Синхронизируйте сегменты CDP с рекламными кабинетами для ретаргетинга и look-alike аудиторий.
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Экспорт аудиторий</div>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Сегмент</th>
+                                    <th>Платформа</th>
+                                    <th>Размер</th>
+                                    <th>Синхронизация</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Активные покупатели</strong></td>
+                                    <td>Яндекс.Директ</td>
+                                    <td class="table-mono">8,912</td>
+                                    <td class="table-mono">Каждый час</td>
+                                    <td><button class="btn btn-secondary btn-sm">Настроить</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Look-alike база</strong></td>
+                                    <td>VK Реклама</td>
+                                    <td class="table-mono">12,345</td>
+                                    <td class="table-mono">Ежедневно</td>
+                                    <td><button class="btn btn-secondary btn-sm">Настроить</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ANALYTICS -->
+                <div class="screen" id="analytics">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-value">₽2.4M</div>
+                            <div class="stat-label">Доход от маркетинга</div>
+                            <div class="stat-change up">+18% vs прошлый месяц</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">234,567</div>
+                            <div class="stat-label">Сообщений отправлено</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">42.3%</div>
+                            <div class="stat-label">Avg Engagement</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">₽10.2</div>
+                            <div class="stat-label">Стоимость конверсии</div>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <div class="tab active">Обзор</div>
+                        <div class="tab">Email</div>
+                        <div class="tab">Push</div>
+                        <div class="tab">SMS</div>
+                        <div class="tab">Сценарии</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Эффективность каналов</div>
+                            <select class="filter-select">
+                                <option>Последние 30 дней</option>
+                                <option>Последние 7 дней</option>
+                                <option>Этот месяц</option>
+                            </select>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Канал</th>
+                                    <th>Отправлено</th>
+                                    <th>Доставлено</th>
+                                    <th>Открыто</th>
+                                    <th>Клики</th>
+                                    <th>Конверсии</th>
+                                    <th>Доход</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge module-email">Email</span></td>
+                                    <td class="table-mono">156,789</td>
+                                    <td class="table-mono">153,234 (97.7%)</td>
+                                    <td class="table-mono">64,567 (42.1%)</td>
+                                    <td class="table-mono">9,876 (6.4%)</td>
+                                    <td class="table-mono">1,234</td>
+                                    <td class="table-mono">₽1.2M</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge module-push">Push</span></td>
+                                    <td class="table-mono">67,890</td>
+                                    <td class="table-mono">67,456 (99.4%)</td>
+                                    <td class="table-mono">—</td>
+                                    <td class="table-mono">12,345 (18.3%)</td>
+                                    <td class="table-mono">567</td>
+                                    <td class="table-mono">₽890K</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge module-sms">SMS</span></td>
+                                    <td class="table-mono">9,876</td>
+                                    <td class="table-mono">9,801 (99.2%)</td>
+                                    <td class="table-mono">—</td>
+                                    <td class="table-mono">1,234 (12.6%)</td>
+                                    <td class="table-mono">234</td>
+                                    <td class="table-mono">₽310K</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- USERS -->
+                <div class="screen" id="users">
+                    <div class="filters">
+                        <input type="text" class="filter-input search-input" placeholder="Поиск...">
+                        <select class="filter-select">
+                            <option>Все роли</option>
+                            <option>Администратор</option>
+                            <option>Маркетолог</option>
+                            <option>Аналитик</option>
+                        </select>
+                        <button class="btn btn-primary btn-sm">+ Добавить</button>
+                    </div>
+
+                    <div class="card">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Пользователь</th>
+                                    <th>Роль</th>
+                                    <th>Последний вход</th>
+                                    <th>Статус</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div><strong>Админ Иванов</strong></div>
+                                        <div style="font-size: 12px; color: var(--stone);">admin@rivvi.com</div>
+                                    </td>
+                                    <td><span class="badge badge-purple">Суперадмин</span></td>
+                                    <td class="table-mono">Сейчас</td>
+                                    <td><span class="badge badge-success">Активен</span></td>
+                                    <td><button class="btn btn-secondary btn-sm">Изменить</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div><strong>Мария Маркетолог</strong></div>
+                                        <div style="font-size: 12px; color: var(--stone);">maria@rivvi.com</div>
+                                    </td>
+                                    <td><span class="badge badge-info">Маркетолог</span></td>
+                                    <td class="table-mono">2 часа назад</td>
+                                    <td><span class="badge badge-success">Активен</span></td>
+                                    <td><button class="btn btn-secondary btn-sm">Изменить</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div><strong>Сергей Аналитик</strong></div>
+                                        <div style="font-size: 12px; color: var(--stone);">sergey@rivvi.com</div>
+                                    </td>
+                                    <td><span class="badge badge-neutral">Аналитик</span></td>
+                                    <td class="table-mono">Вчера</td>
+                                    <td><span class="badge badge-success">Активен</span></td>
+                                    <td><button class="btn btn-secondary btn-sm" onclick="openUserEditor('Дмитрий Золотухин')">Изменить</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- MODAL: Profile -->
+    <div class="modal-overlay" id="modal-profile">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <div class="modal-title">Профиль клиента</div>
+                <div class="modal-close" onclick="closeModal('modal-profile')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profile-initials">ИП</div>
+                    <div class="profile-info">
+                        <h3 id="profile-name">Иван Петров</h3>
+                        <div class="profile-meta">ID: <span id="profile-id">CDP-12345</span></div>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-section-title">Контактные данные</div>
+                    <div class="profile-row"><span class="profile-label">Email</span><span id="profile-email">ivan@example.com</span></div>
+                    <div class="profile-row"><span class="profile-label">Телефон</span><span id="profile-phone">+7 999 123-45-67</span></div>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-section-title">Активность</div>
+                    <div class="profile-row"><span class="profile-label">LTV</span><span id="profile-ltv">125,000 ₽</span></div>
+                    <div class="profile-row"><span class="profile-label">Заказов</span><span id="profile-orders">12</span></div>
+                    <div class="profile-row"><span class="profile-label">Последний визит</span><span id="profile-last-visit">Сегодня, 10:34</span></div>
+                    <div class="profile-row"><span class="profile-label">Источник</span><span id="profile-source">Сайт</span></div>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-section-title">Сегменты</div>
+                    <div id="profile-segments"><span class="badge badge-info">VIP клиенты</span> <span class="badge badge-info">Активные покупатели</span></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-profile')">Закрыть</button>
+                <button class="btn btn-primary" onclick="showToast('Профиль обновлён'); closeModal('modal-profile')">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Segment Builder -->
+    <div class="modal-overlay" id="modal-segment">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <div class="modal-title">Создать сегмент</div>
+                <div class="modal-close" onclick="closeModal('modal-segment')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Название сегмента</label>
+                    <input type="text" class="form-control" id="segment-name-input" placeholder="Например: VIP клиенты">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Условия</label>
+                    <div id="segment-conditions"></div>
+                    <button class="btn btn-secondary" onclick="addCondition()">+ Добавить условие</button>
+                </div>
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-body" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="color: var(--stone);">Размер аудитории:</span>
+                        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600;" id="segment-audience">—</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-segment')">Отмена</button>
+                <button class="btn btn-primary" onclick="saveSegment()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Scenario Editor -->
+    <div class="modal-overlay" id="modal-scenario">
+        <div class="modal modal-xl">
+            <div class="modal-header">
+                <div class="modal-title" id="scenario-name">Новый сценарий</div>
+                <div class="modal-close" onclick="closeModal('modal-scenario')">×</div>
+            </div>
+            <div class="modal-body">
+                <div style="display: grid; grid-template-columns: 200px 1fr; gap: 24px;">
+                    <div>
+                        <div class="form-label" style="margin-bottom: 12px;">Добавить шаг</div>
+                        <button class="btn btn-secondary btn-sm" style="width: 100%; margin-bottom: 8px;" onclick="addScenarioStep('wait')">Ожидание</button>
+                        <button class="btn btn-secondary btn-sm" style="width: 100%; margin-bottom: 8px;" onclick="addScenarioStep('email')">Email</button>
+                        <button class="btn btn-secondary btn-sm" style="width: 100%; margin-bottom: 8px;" onclick="addScenarioStep('push')">Push</button>
+                        <button class="btn btn-secondary btn-sm" style="width: 100%; margin-bottom: 8px;" onclick="addScenarioStep('sms')">SMS</button>
+                        <button class="btn btn-secondary btn-sm" style="width: 100%; margin-bottom: 8px;" onclick="addScenarioStep('condition')">Условие</button>
+                        <button class="btn btn-secondary btn-sm" style="width: 100%;" onclick="addScenarioStep('split')">A/B тест</button>
+                    </div>
+                    <div id="scenario-steps"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-scenario')">Отмена</button>
+                <button class="btn btn-primary" onclick="saveScenario()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Email Editor -->
+    <div class="modal-overlay" id="modal-email">
+        <div class="modal modal-xl">
+            <div class="modal-header">
+                <div class="modal-title" id="email-template-name">Новый шаблон</div>
+                <div class="modal-close" onclick="closeModal('modal-email')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Тема письма</label>
+                        <input type="text" class="form-control" id="email-subject" placeholder="Тема письма">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">От кого</label>
+                        <input type="text" class="form-control" value="Rivvi <noreply@rivvi.com>">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Прехедер</label>
+                    <input type="text" class="form-control" placeholder="Текст, который отображается после темы">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Содержимое</label>
+                    <div class="email-preview">
+                        <div class="email-preview-content">
+                            <div style="text-align: center; margin-bottom: 24px;">
+                                <div style="font-family: 'Instrument Serif', serif; font-size: 28px;">Rivvi</div>
+                            </div>
+                            <h2 style="margin-bottom: 16px;">Заголовок письма</h2>
+                            <p style="color: #666; margin-bottom: 24px;">Здесь будет основной текст вашего письма. Вы можете использовать переменные типа {{name}} для персонализации.</p>
+                            <div style="text-align: center;">
+                                <button style="background: #0a0a0a; color: white; border: none; padding: 12px 32px; cursor: pointer;">Кнопка действия</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="sendTestEmail()">Отправить тест</button>
+                <button class="btn btn-secondary" onclick="closeModal('modal-email')">Отмена</button>
+                <button class="btn btn-primary" onclick="saveEmailTemplate()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Campaign Report -->
+    <div class="modal-overlay" id="modal-report">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <div class="modal-title">Отчёт: <span id="report-name">Кампания</span></div>
+                <div class="modal-close" onclick="closeModal('modal-report')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="report-grid">
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="report-sent">—</div>
+                        <div class="report-stat-label">Отправлено</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="report-delivered">—</div>
+                        <div class="report-stat-label">Доставлено</div>
+                        <div style="font-size: 12px; color: var(--green);" id="report-delivered-pct">—</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="report-opened">—</div>
+                        <div class="report-stat-label">Открыто</div>
+                        <div style="font-size: 12px; color: var(--blue);" id="report-opened-pct">—</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="report-clicked">—</div>
+                        <div class="report-stat-label">Кликов</div>
+                        <div style="font-size: 12px; color: var(--purple);" id="report-clicked-pct">—</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Динамика по дням</div>
+                    <div class="card-body" style="height: 200px; display: flex; align-items: center; justify-content: center; color: var(--stone);">
+                        График динамики отправок и открытий
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="exportData()">Экспорт CSV</button>
+                <button class="btn btn-primary" onclick="closeModal('modal-report')">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Popup Editor -->
+    <div class="modal-overlay" id="modal-popup">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <div class="modal-title" id="popup-name">Новый попап</div>
+                <div class="modal-close" onclick="closeModal('modal-popup')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Название</label>
+                        <input type="text" class="form-control" placeholder="Название попапа">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Тип</label>
+                        <select class="filter-select">
+                            <option>Центральный попап</option>
+                            <option>Слайд-ин справа</option>
+                            <option>Слайд-ин слева</option>
+                            <option>Нижняя панель</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Заголовок</label>
+                    <input type="text" class="form-control" value="Получите скидку 10%">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Текст</label>
+                    <textarea class="form-control" rows="3">Подпишитесь на рассылку и получите скидку на первый заказ</textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Предпросмотр</label>
+                    <div class="popup-preview-container">
+                        <div class="popup-preview-box">
+                            <div style="font-family: 'Instrument Serif', serif; font-size: 22px; margin-bottom: 12px;">Получите скидку 10%</div>
+                            <div style="font-size: 14px; color: var(--stone); margin-bottom: 20px;">Подпишитесь на рассылку</div>
+                            <input type="email" placeholder="Ваш email" style="width: 100%; padding: 10px; border: 1px solid var(--cloud); margin-bottom: 12px;">
+                            <button style="width: 100%; background: var(--black); color: white; border: none; padding: 12px;">Подписаться</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-popup')">Отмена</button>
+                <button class="btn btn-primary" onclick="savePopup()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Quiz Editor -->
+    <div class="modal-overlay" id="modal-quiz">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <div class="modal-title" id="quiz-name">Новый квиз</div>
+                <div class="modal-close" onclick="closeModal('modal-quiz')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Название квиза</label>
+                    <input type="text" class="form-control" placeholder="Название для внутреннего использования">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Вопросы</label>
+                    <div id="quiz-steps"></div>
+                    <button class="btn btn-secondary" onclick="addQuizStep()">+ Добавить вопрос</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-quiz')">Отмена</button>
+                <button class="btn btn-primary" onclick="saveQuiz()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Tier Editor -->
+    <div class="modal-overlay" id="modal-tier">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Редактировать уровень</div>
+                <div class="modal-close" onclick="closeModal('modal-tier')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Название уровня</label>
+                    <input type="text" class="form-control" id="tier-name" placeholder="Например: Золотой">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Порог от (₽)</label>
+                        <input type="number" class="form-control" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Порог до (₽)</label>
+                        <input type="number" class="form-control" placeholder="50000">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Кэшбек (%)</label>
+                    <input type="number" class="form-control" placeholder="5">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-tier')">Отмена</button>
+                <button class="btn btn-primary" onclick="saveTier()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Bot Settings -->
+    <div class="modal-overlay" id="modal-bot">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Настройки бота: <span id="bot-platform">Telegram</span></div>
+                <div class="modal-close" onclick="closeModal('modal-bot')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">API Token</label>
+                    <input type="text" class="form-control" placeholder="Токен бота">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Webhook URL</label>
+                    <input type="text" class="form-control" value="https://api.rivvi.com/webhooks/telegram">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Приветственное сообщение</label>
+                    <textarea class="form-control" rows="3">Привет! Я бот Rivvi. Чем могу помочь?</textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-bot')">Отмена</button>
+                <button class="btn btn-primary" onclick="saveBot()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Integration Settings -->
+    <div class="modal-overlay" id="modal-integration">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Интеграция: <span id="integration-name">Сервис</span></div>
+                <div class="modal-close" onclick="closeModal('modal-integration')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">API Key</label>
+                    <input type="text" class="form-control" placeholder="Ключ API">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Account ID</label>
+                    <input type="text" class="form-control" placeholder="ID аккаунта">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Частота синхронизации</label>
+                    <select class="filter-select">
+                        <option>Каждый час</option>
+                        <option>Каждые 6 часов</option>
+                        <option>Ежедневно</option>
+                        <option>Вручную</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-integration')">Отмена</button>
+                <button class="btn btn-primary" onclick="saveIntegration()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Field Editor -->
+    <div class="modal-overlay" id="modal-field">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="field-title">Добавить поле</div>
+                <div class="modal-close" onclick="closeModal('modal-field')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Название поля</label>
+                    <input type="text" class="form-control" id="field-name" placeholder="Например: favorite_brand">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Тип данных</label>
+                    <select class="filter-select">
+                        <option>Строка</option>
+                        <option>Число</option>
+                        <option>Дата</option>
+                        <option>Булево</option>
+                        <option>Массив</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Формула (для вычисляемых полей)</label>
+                    <input type="text" class="form-control" placeholder="SUM(orders.total)">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-field')">Отмена</button>
+                <button class="btn btn-primary" onclick="saveField()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: User Editor -->
+    <div class="modal-overlay" id="modal-user">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="user-title">Добавить пользователя</div>
+                <div class="modal-close" onclick="closeModal('modal-user')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Имя</label>
+                    <input type="text" class="form-control" id="user-name" placeholder="Иван Иванов">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Роль</label>
+                    <select class="filter-select">
+                        <option>Администратор</option>
+                        <option>Маркетолог</option>
+                        <option>Аналитик</option>
+                        <option>Только просмотр</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-user')">Отмена</button>
+                <button class="btn btn-primary" onclick="saveUser()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Import -->
+    <div class="modal-overlay" id="modal-import">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Импорт данных</div>
+                <div class="modal-close" onclick="closeModal('modal-import')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Файл (CSV, XLSX)</label>
+                    <input type="file" class="form-control" accept=".csv,.xlsx">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Тип данных</label>
+                    <select class="filter-select">
+                        <option>Профили клиентов</option>
+                        <option>Заказы</option>
+                        <option>События</option>
+                    </select>
+                </div>
+                <div class="card" style="margin-top: 16px;">
+                    <div class="card-body" style="font-size: 12px; color: var(--stone);">
+                        Формат файла: первая строка — заголовки колонок. Обязательные поля: email или phone.
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-import')">Отмена</button>
+                <button class="btn btn-primary" onclick="startImport()">Начать импорт</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Recommendation Block -->
+    <div class="modal-overlay" id="modal-recommendation">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <div class="modal-title" id="rec-name">Блок рекомендаций</div>
+                <div class="modal-close" onclick="closeModal('modal-recommendation')">×</div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Название</label>
+                    <input type="text" class="form-control" placeholder="Название блока">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Алгоритм</label>
+                    <select class="filter-select">
+                        <option>Похожие товары</option>
+                        <option>Популярное</option>
+                        <option>Персональные рекомендации</option>
+                        <option>Часто покупают вместе</option>
+                        <option>Недавно просмотренные</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Количество товаров</label>
+                        <input type="number" class="form-control" value="4">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Расположение</label>
+                        <select class="filter-select">
+                            <option>Карточка товара</option>
+                            <option>Корзина</option>
+                            <option>Главная страница</option>
+                            <option>Категория</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-recommendation')">Отмена</button>
+                <button class="btn btn-primary" onclick="saveRecommendation()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
